@@ -1,0 +1,11 @@
+{
+    "name": "ChickenStorm.Runtime",
+    "rootnamespace": "ChickenStorm",
+    "references": [
+        "Unity.InputSystem",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
+    ],
+    "autoReferenced": true,
+    "noAutoReferenced": false
+}
