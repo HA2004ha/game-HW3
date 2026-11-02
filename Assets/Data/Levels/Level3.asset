@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e2bed5177891959eba3fd86a9f7f7e3, type: 3}
+  m_Name: Level3
+  m_EditorClassIdentifier: ChickenStorm.Runtime::ChickenStorm.LevelDataSO
+  levelNumber: 3
+  stageTitle: Deep Void
+  sceneName: Level3
+  environmentName: void
+  rounds: 10
+  speedScale: 1.5
+  music: {fileID: 8300000, guid: 542335abf5728b9f48a6a5103d8ce7da, type: 3}
+  entryWaypoints:
+  - {x: 4, y: 5.5}
+  - {x: 8, y: 4}
+  - {x: 0, y: 4}
+  - {x: 4, y: 2.5}
+  waves:
+  - {fileID: 11400000, guid: e10a727dd87c61873bb9d81754a81fad, type: 2}
+  - {fileID: 11400000, guid: d1959bbf23d9d275a8a9ba71c8ce59cc, type: 2}
+  - {fileID: 11400000, guid: adc62a134158ba2758b2ab7edfe5a6f8, type: 2}
+  - {fileID: 11400000, guid: ab5f4043a06e647ea8495381a73c8fd2, type: 2}
+  - {fileID: 11400000, guid: 8ec9bd0247d3a75eaa5cb2b679ba93a6, type: 2}
+  - {fileID: 11400000, guid: d9dbbabd5f535ddbb9aae5bff1373459, type: 2}
+  - {fileID: 11400000, guid: 4dd417ed49a67d3aaacb4479a9bd7a15, type: 2}
+  - {fileID: 11400000, guid: 1b10c43544ef40ed49a1d0a1813bc9d3, type: 2}
+  - {fileID: 11400000, guid: 3401dbfc073b31e039bc0d8399310300, type: 2}
+  - {fileID: 11400000, guid: 4f90d9111f460d58eb8e98b3c62d44c3, type: 2}

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e2bed5177891959eba3fd86a9f7f7e3, type: 3}
+  m_Name: Level1
+  m_EditorClassIdentifier: ChickenStorm.Runtime::ChickenStorm.LevelDataSO
+  levelNumber: 1
+  stageTitle: Farm Fields
+  sceneName: Level1
+  environmentName: farm
+  rounds: 5
+  speedScale: 1
+  music: {fileID: 8300000, guid: ed51377f43635708083b37f5d51112d3, type: 3}
+  entryWaypoints:
+  - {x: 0, y: 5.5}
+  - {x: 4, y: 4}
+  - {x: -4, y: 4}
+  - {x: 0, y: 2.5}
+  waves:
+  - {fileID: 11400000, guid: df154ad6281ab2d18a18cbc7f5c07287, type: 2}
+  - {fileID: 11400000, guid: ab20bdfe1158a5281af5643df46d826c, type: 2}
+  - {fileID: 11400000, guid: 7ce1dfd976f39735a94331c487aca52b, type: 2}
+  - {fileID: 11400000, guid: bf573cc40e61b269784a66e0b055714a, type: 2}
+  - {fileID: 11400000, guid: c8a923e9c4dcc80a3ab8b5203a7e7647, type: 2}
