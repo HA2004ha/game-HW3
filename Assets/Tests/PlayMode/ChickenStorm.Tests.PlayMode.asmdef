@@ -1,0 +1,16 @@
+{
+    "name": "ChickenStorm.Tests.PlayMode",
+    "rootnamespace": "ChickenStorm.Tests",
+    "references": [
+        "ChickenStorm.Runtime",
+        "Unity.InputSystem",
+        "UnityEngine.TestRunner"
+    ],
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "overrideReferences": true
+}

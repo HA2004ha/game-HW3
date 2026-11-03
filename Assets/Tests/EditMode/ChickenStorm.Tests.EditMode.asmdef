@@ -1,0 +1,19 @@
+{
+    "name": "ChickenStorm.Tests.EditMode",
+    "rootnamespace": "ChickenStorm.Tests",
+    "references": [
+        "ChickenStorm.Runtime",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "overrideReferences": true
+}
