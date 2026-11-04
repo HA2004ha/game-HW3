@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>گزارش کار طراحی بازی کامپیوتری - طوفان مرغ‌ها</title>
+<style>
+  @page { size: A4; margin: 14mm 13mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Vazirmatn', 'Noto Naskh Arabic', sans-serif;
+    font-size: 11.5pt; line-height: 2.05; color: #101725; margin: 0;
+  }
+  h1, h2, h3 { font-family: 'Vazirmatn', 'Noto Kufi Arabic', sans-serif; color: #10203a; margin: 0 0 6pt; }
+  h1 { font-size: 26pt; }
+  h2 { font-size: 16pt; border-right: 5pt solid #17c3e0; padding-right: 9pt; margin-top: 20pt; }
+  h3 { font-size: 12.5pt; color: #1d4a6e; margin-top: 12pt; }
+  p { margin: 0 0 7pt; text-align: justify; }
+  .ltr { direction: ltr; unicode-bidi: isolate; font-family: 'DejaVu Sans Mono', monospace; font-size: 9.6pt; }
+  code { direction: ltr; unicode-bidi: isolate; font-family: 'DejaVu Sans Mono', monospace; font-size: 9.6pt;
+         background: #eaf4fb; padding: 0 3pt; border-radius: 3pt; }
+  table { width: 100%; border-collapse: collapse; margin: 8pt 0 12pt; font-size: 10.2pt; }
+  th { background: #10203a; color: #fff; padding: 5pt 7pt; text-align: right; font-weight: 600; }
+  td { border-bottom: 0.6pt solid #cfe0ee; padding: 5pt 7pt; vertical-align: top; }
+  tr:nth-child(even) td { background: #f4f9fd; }
+  .cover { text-align: center; padding-top: 40pt; page-break-after: always; }
+  .cover .band { background: linear-gradient(135deg,#0b1220,#123a55 55%,#17c3e0); color:#fff;
+                 padding: 26pt 12pt; border-radius: 10pt; margin-bottom: 22pt; }
+  .cover .band h1 { color: #fff; margin: 0; font-size: 30pt; letter-spacing: 1pt; }
+  .cover .band .sub { color: #dff6ff; font-size: 13pt; margin-top: 6pt; }
+  .cover .meta { display: inline-block; text-align: right; font-size: 12pt; margin-top: 8pt; }
+  .cover .meta div { margin-bottom: 4pt; }
+  .page { page-break-after: always; }
+  .note { background: #fff7e6; border-right: 4pt solid #ffc75c; padding: 7pt 10pt; margin: 9pt 0; font-size: 10.5pt; }
+  .shot { width: 100%; border: 1pt solid #b9d5e8; border-radius: 6pt; margin-bottom: 4pt; }
+  figure { margin: 0 0 13pt; page-break-inside: avoid; }
+  figcaption { font-size: 10pt; color: #35566f; text-align: center; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5pt 9pt; }
+  .gallery { break-before: page; }
+  .gallery h2 { margin-top: 0; }
+  .grid figure { margin: 0; }
+  .grid figcaption { line-height: 1.3; font-size: 9.2pt; }
+  ul { margin: 0 0 8pt; padding-right: 16pt; }
+  li { margin-bottom: 2pt; }
+  .ok { color: #0a7a4f; font-weight: 700; }
+  .kv { width: 100%; font-size: 10.2pt; }
+  footer { margin-top: 16pt; font-size: 9.5pt; color: #5c7c94; border-top: 0.8pt solid #cfe0ee; padding-top: 6pt; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="band">
+    <h1>CHICKEN STORM</h1>
+    <div class="sub">سه مرحله، بیست‌ودو موج، یک غول سه‌فاز</div>
+  </div>
+  <div class="meta">
+    <div><b>درس:</b> طراحی بازی‌های کامپیوتری</div>
+    <div><b>تکلیف:</b> سوم - تیراندازی عمودی چندمرحله‌ای در یونیتی</div>
+    <div><b>موتور بازی:</b> <span class="ltr">Unity 6000.6.3f1</span> با <span class="ltr">URP 2D</span></div>
+    <div><b>نام دانشجو:</b> حسین عسکری</div>
+    <div><b>شماره دانشجویی:</b> ۴۰۱۵۲۱۴۲۶</div>
+    <div><b>مخزن گیت‌هاب:</b> <span class="ltr">https://github.com/HA2004ha/game-HW3</span></div>
+    <div><b>استادها:</b> دکتر بهروز مینایی - امیرحسین محمدی‌پور و محمد حقیقت</div>
+    <div><b>نیم‌سال:</b> ۱۴۰۴-۱۴۰۵</div>
+  </div>
+</div>
+
+<div class="page">
+<h2>۱. خلاصهٔ کار</h2>
+<p>«طوفان مرغ‌ها» یک بازی تیراندازی دوبعدی از دید بالا است: سفینه در پایین صفحه می‌ایستد، بازیکن آن را با کلیدهای <span class="ltr">A</span> / <span class="ltr">D</span> (یا فلش‌ها) به چپ و راست می‌برد و با <span class="ltr">Space</span> شلیک می‌کند. مرغ‌ها از بالای صفحه وارد می‌شوند، در یک آرایش شبکه‌ای جای می‌گیرند، صفحه را به دو طرف جاروب می‌کنند، تخم می‌اندازند و گاهی شیرجه می‌زنند. بازی سه مرحله دارد - مزارع، کمربید سیارک‌ها و خلأ عمیق - با به‌ترتیب ۵، ۷ و ۱۰ راند، و آخر هر مرحله یک غول سه‌فاز ایستاده است.</p>
+<p>تمام اعداد بازی در یک فایل دادهٔ <span class="ltr">ScriptableObject</span> زندگی می‌کنند: سه دارایی مرحله، بیست‌ودو دارایی موج و سه دارایی سلاح. هیچ مرغ، تخم، موشک یا افکتی حین بازی ساخته یا نابود نمی‌شود؛ همه چیز از استخر شیء بیرون می‌آید و فقط روشن/خاموش می‌شود. وضعیت بازی (مرحله، راند، امتیاز، موشک‌ها و سطح قدرت) در پایان هر راند به‌صورت <span class="ltr">JSON</span> در پوشهٔ ذخیرهٔ کاربر نوشته می‌شود، بنابراین دکمهٔ <span class="ltr">CONTINUE</span> از همان‌جا که تمام شده ادامه می‌دهد.</p>
+<p>پروژه کاملاً خط‌تولیدی است: بیست‌ویک تکسچر پیکسلی، بیست‌ودو کلیپ صوتی، هفده پریفب، بیست‌وهشت دارایی داده و چهار صحنه را اسکریپت‌های ویرایشگر می‌سازند. با یک فرمان <span class="ltr">ChickenStorm &gt; Setup Project</span> کل بازی از روی کد بازسازی می‌شود و با <span class="ltr">BuildFromBatch</span> خروجی لینوکس گرفته می‌شود.</p>
+
+<h2>۲. پوشش الزامات تکلیف</h2>
+<table>
+  <tr><th style="width:26%">الزام</th><th style="width:38%">پیاده‌سازی</th><th>کجا</th></tr>
+  <tr><td>حداقل چهار صحنه در <span class="ltr">Build Settings</span></td><td>منوی اصلی و سه صحنهٔ مرحله، هر چهار تا در فهرست ساخت</td><td><span class="ltr">ChickenPipeline.ApplyBuildScenes</span></td></tr>
+  <tr><td>چند مرحله با راندهای متفاوت</td><td>۵ / ۷ / ۱۰ راند برای مرحلهٔ اول تا سوم؛ آخر هر مرحله موج غول است</td><td><span class="ltr">Data/Levels/*.asset</span></td></tr>
+  <tr><td>انتقال صحنه با نام از روی داده</td><td><span class="ltr">SceneManager.LoadScene(level.sceneName)</span>؛ نام صحنه در <span class="ltr">LevelDataSO</span> است نه در کد</td><td><span class="ltr">GameManager.Load</span></td></tr>
+  <tr><td>مدیر بازی بین‌صحنه‌ای</td><td>یک <span class="ltr">GameObject</span> با <span class="ltr">DontDestroyOnLoad</span> که فاز، امتیاز و جان را در همهٔ صحنه‌ها نگه می‌دارد</td><td><span class="ltr">GameManager.cs</span></td></tr>
+  <tr><td>ذخیرهٔ <span class="ltr">JSON</span> در مسیر استاندارد</td><td><span class="ltr">Application.persistentDataPath/savedata.json</span> با <span class="ltr">JsonUtility</span></td><td><span class="ltr">SaveSystem.cs</span></td></tr>
+  <tr><td>ذخیرهٔ خودکار در پایان هر راند</td><td><span class="ltr">RoundCleared</span> امتیازِ تمام‌کردن راند را می‌دهد و همان‌جا فایل را می‌نویسد</td><td><span class="ltr">GameManager.RoundCleared</span></td></tr>
+  <tr><td><span class="ltr">Continue</span> فقط وقتی فایلی هست</td><td>دکمه در منو با <span class="ltr">SaveSystem.Exists</span> روشن/خاموش می‌شود</td><td><span class="ltr">MainMenuPanel</span></td></tr>
+  <tr><td>بازگشت به اول با باخت</td><td>در <span class="ltr">GameOver</span> ذخیره به راند ۱ همان مرحله برمی‌گردد و <span class="ltr">Retry</span> با سه جان شروع می‌کند</td><td><span class="ltr">GameManager.GameOver</span></td></tr>
+  <tr><td>پاک شدن ذخیره با برد</td><td>صفحهٔ <span class="ltr">VICTORY</span> فایل را حذف می‌کند؛ از آن پس <span class="ltr">Continue</span> غیرفعال است</td><td><span class="ltr">GameManager.Victory</span></td></tr>
+  <tr><td>ورودی فقط با سیستم جدید</td><td>فایل <span class="ltr">ChickenInput.inputactions</span> با نقشهٔ <span class="ltr">Ship</span> و نقشهٔ <span class="ltr">UI</span>؛ هیچ <span class="ltr">Input.</span> قدیمی در پروژه نیست</td><td><span class="ltr">ShipControls.cs</span></td></tr>
+  <tr><td>محدود شدن سفینه به صفحه</td><td>موقعیت بر حسب نیم‌عرض دوربین ارتو کلمپ می‌شود</td><td><span class="ltr">ShipController.cs</span></td></tr>
+  <tr><td>سه جان با پنجرهٔ مصونیت</td><td>۱٫۶ ثانیه بعد از هر ضربه؛ در این پنجره چشمک و ضربهٔ دوباره ممنوع</td><td><span class="ltr">ShipHealth.cs</span></td></tr>
+  <tr><td>سطح قدرت که با هر ضربه بالا می‌رود</td><td>حداکثر ۳ و هرگز پایین نمی‌آید؛ سه الگوی شلیک تک، دوتایی و پنجه‌ای</td><td><span class="ltr">WeaponSystem.cs</span></td></tr>
+  <tr><td>جعبهٔ هدیهٔ سلاح</td><td>با احتمال ۶٪ از مرغ‌ها می‌افتد، ولی نژاد <span class="ltr">Gem</span> همیشه آن را می‌اندازد، و <span class="ltr">UpgradePower</span> را صدا می‌زند</td><td><span class="ltr">Pickup.cs</span></td></tr>
+  <tr><td>موشک پاک‌کنندهٔ صفحه</td><td>مرغ‌های معمولی را یک‌جا می‌کشد، به سیارک ۱۵ آسیب و به غول ۲۰٪ می‌دهد و تخم‌ها را پاک می‌کند</td><td><span class="ltr">MissileLauncher.cs</span>, <span class="ltr">ScreenBomb</span></td></tr>
+  <tr><td>غذا و نوار پیشرفت</td><td>قطعه‌های خوراکی نوار را پر می‌کنند؛ هر نوارِ پر یک موشک می‌دهد (سقف ۹)</td><td><span class="ltr">GameManager.AddFood</span></td></tr>
+  <tr><td>مسیر و نقطهٔ ورود برای آرایش</td><td>آرایه‌ها از <span class="ltr">entryWaypoints</span> مرحله وارد می‌شوند؛ چهار الگوی ورود: ریزش شبکه‌ای، جاروب، زیگزاگ و لغزیدن از کنار</td><td><span class="ltr">WaveRunner.cs</span>, <span class="ltr">LevelDataSO.cs</span></td></tr>
+  <tr><td>تخم‌گذاری و حملهٔ شیرجه‌ای</td><td>هر مرغ با فاصلهٔ زمانی تخم می‌اندازد و با احتمال <span class="ltr">diveChance</span> به سمت سفینه شیرجه می‌زند</td><td><span class="ltr">EnemyChicken.cs</span></td></tr>
+  <tr><td>آمار مخصوص هر مرحله</td><td>ضریب سرعت مرحله ۱ / ۱٫۲۵ / ۱٫۵ و جان و احتمال شیرجه از روی دارایی موج خوانده می‌شود</td><td><span class="ltr">Data/Waves/*/*.asset</span></td></tr>
+  <tr><td>راند سیارک در هر مرحله</td><td>حداقل یک موج در هر مرحله <span class="ltr">asteroidCount</span> و <span class="ltr">asteroidHealth</span> دارد؛ سیارک با شلیک خرد و با موشک سنگین آسیب می‌بیند</td><td><span class="ltr">Asteroid.cs</span></td></tr>
+  <tr><td>غول با نوار سلامت و سه فاز</td><td>ماشین حالت با <span class="ltr">BossPhase</span> و آرایهٔ کلاس‌های فاز؛ آستانه‌ها ۶۵٪ و ۳۰٪ جان</td><td><span class="ltr">BossController.cs</span></td></tr>
+  <tr><td>داده‌محوری با <span class="ltr">ScriptableObject</span></td><td><span class="ltr">LevelDataSO</span>، <span class="ltr">WaveDataSO</span> (۲۲ فایل) و <span class="ltr">WeaponDataSO</span> (۳ فایل)</td><td>بخش ۶</td></tr>
+  <tr><td>استخر شیء با <span class="ltr">StopAction = Disable</span></td><td>استخر به‌کلیدِ پریفب، گرم‌کردن در شروع صحنه، خاموش‌کردن ذرات در <span class="ltr">Release</span></td><td>بخش ۱۱</td></tr>
+  <tr><td>معماری رویداد‌محور</td><td>پایگاه رویدادهای <span class="ltr">C# Action</span>؛ رابط کاربری، صدا و افکت هیچ ارجاع مستقیمی به گیم‌پلی ندارند</td><td>بخش ۴</td></tr>
+  <tr><td>افکت‌های دیداری</td><td>ستارگان چندلایه با پارالاکس، پرِ مرغ، موج انفجار، لرزش صفحه، چشمک آسیب و <span class="ltr">Bloom</span></td><td>بخش ۱۳</td></tr>
+  <tr><td>صداگذاری کامل</td><td>موسیقی جدا برای هر مرحله و منو، شلیک، انفجار، quack، برخورد، برداشتن و فازهای غول</td><td>بخش ۱۳</td></tr>
+  <tr><td>صفحه‌های رابط کاربری</td><td>منوی اصلی با <span class="ltr">Settings</span> و <span class="ltr">Exit</span>، توقف با <span class="ltr">Resume/Restart/Exit</span>، <span class="ltr">HUD</span>، پایان بازی و پیروزی</td><td>بخش ۱۲</td></tr>
+</table>
+</div>
+
+<div class="page">
+<h2>۳. ساختار پوشه‌ها</h2>
+<table class="kv">
+  <tr><th style="width:34%">مسیر</th><th>نقش</th></tr>
+  <tr><td><span class="ltr">Assets/Scripts/Runtime/Core</span></td><td>مدیر بازی، فازها، پایگاه رویدادها، ذخیرهٔ <span class="ltr">JSON</span>، استخر شیء و پایهٔ نمونه‌های استخرشده</td></tr>
+  <tr><td><span class="ltr">Assets/Scripts/Runtime/Data</span></td><td>سه کلاس داده: مرحله، موج و سلاح</td></tr>
+  <tr><td><span class="ltr">Assets/Scripts/Runtime/Input</span></td><td>تنها جایی که سیستم ورودی جدید لمس می‌شود</td></tr>
+  <tr><td><span class="ltr">Assets/Scripts/Runtime/Player</span></td><td>حرکت، سلامت، سلاح‌ها، موشک پاک‌کننده و برداشتنی‌ها</td></tr>
+  <tr><td><span class="ltr">Assets/Scripts/Runtime/Enemies</span></td><td>آرایش و موج‌ران، مرغ‌ها، تخم، سیارک و غول با فازهایش</td></tr>
+  <tr><td><span class="ltr">Assets/Scripts/Runtime/Fx</span></td><td>ستارگان پارالاکس، موج انفجار، لرزش صفحه و رهاسازی خودکار</td></tr>
+  <tr><td><span class="ltr">Assets/Scripts/Runtime/UI</span></td><td>پنج صفحه: منو، <span class="ltr">HUD</span>، توقف، پایان و پیروزی + میان‌پردهٔ راند</td></tr>
+  <tr><td><span class="ltr">Assets/Scripts/Runtime/Audio</span></td><td>مدیر صدای ماندگار که فقط نام کلیپ را می‌گیرد</td></tr>
+  <tr><td><span class="ltr">Assets/Scripts/Runtime/World</span></td><td>پایهٔ صحنهٔ مرحله: خواندن داده، گرم‌کردن استخرها و تحویل راند در انتظار</td></tr>
+  <tr><td><span class="ltr">Assets/Editor</span></td><td>خط تولید: پیکسل‌ها، صدا، داده، پریفب، صحنه و ساخت خروجی</td></tr>
+  <tr><td><span class="ltr">Assets/Art/Sprites</span></td><td>بیست‌ویک تکسچر پیکسلی تولیدشده در هشت دسته</td></tr>
+  <tr><td><span class="ltr">Assets/Audio</span></td><td>بیست‌ودو کلیپ <span class="ltr">wav</span>: چهار موسیقی و هجده افکت صوتی</td></tr>
+  <tr><td><span class="ltr">Assets/Prefabs</span></td><td>هفده پریفب: هفت نژاد مرغ، غول، سیارک، تخم، گلوله، دو خوراکی، جعبهٔ هدیه و سه افکت</td></tr>
+  <tr><td><span class="ltr">Assets/Data</span></td><td>سه مرحله، بیست‌ودو موج و سه سلاح</td></tr>
+  <tr><td><span class="ltr">Assets/Scenes</span></td><td><span class="ltr">MainMenu</span> و <span class="ltr">Level1</span> تا <span class="ltr">Level3</span></td></tr>
+  <tr><td><span class="ltr">Assets/Tests</span></td><td>آزمون‌های <span class="ltr">EditMode</span> و <span class="ltr">PlayMode</span></td></tr>
+  <tr><td><span class="ltr">Build/Linux</span></td><td>خروجی اجرایی لینوکس بازی</td></tr>
+</table>
+<p>حجم کد پروژه: ۳۵ اسکریپت زمان‌اجرا با ۲۸۲۴ خط، ۹ اسکریپت ویرایشگر با ۲۳۹۵ خط و دو فایل آزمون با ۵۰۸ خط.</p>
+
+<h2>۴. معماری: فازها و رویدادها</h2>
+<p>ستون مرکزی یک <span class="ltr">Singleton</span> به نام <span class="ltr">GameManager</span> است که روی یک <span class="ltr">GameObject</span> با <span class="ltr">DontDestroyOnLoad</span> می‌نشیند و پنج فاز را می‌گرداند: منو، در حال بازی، متوقف، پایان و پیروزی. هر تغییر فاز یک رویداد است، نه یک فراخوانی مستقیم.</p>
+<p>سیستم‌ها به‌جای ارجاع به یکدیگر از پایگاه رویداد <span class="ltr">GameEvents</span> استفاده می‌کنند. دوازده رویداد <span class="ltr">Action</span> آنجاست: تغییر فاز، امتیاز، جان، موشک، سطح قدرت، نوار غذا، راند، پیام میان‌پرده، سلامت غول، نمایش/پنهان‌شدن نوار غول، آسیب سفینه و درخواست پخش صدا. <span class="ltr">HudPanel</span> عضو <span class="ltr">ScoreChanged</span> می‌شود و عدد را می‌نویسد؛ <span class="ltr">AudioDirector</span> عضو <span class="ltr">SoundRequested</span> می‌شود و کلیپ را با نام پیدا می‌کند؛ <span class="ltr">ScreenShake</span> عضو <span class="ltr">ShipDamaged</span> می‌شود و دوربین را می‌لرزاند. هیچ‌یک از این سه نمی‌دانند چه چیزی آن رویداد را راه انداخته، پس افزودن یک افکت جدید نیاز به دست‌زدن به کد گیم‌پلی ندارد.</p>
+<svg viewBox="0 0 720 300" width="100%" style="direction:ltr" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#35566f"/>
+    </marker>
+  </defs>
+  <rect x="10" y="112" width="180" height="76" rx="10" fill="#10203a"/>
+  <text x="100" y="142" fill="#fff" font-size="15" text-anchor="middle">GameManager</text>
+  <text x="100" y="164" fill="#9fd8ee" font-size="11" text-anchor="middle">phase / score / lives</text>
+  <rect x="270" y="112" width="180" height="76" rx="10" fill="#123a55"/>
+  <text x="360" y="142" fill="#fff" font-size="15" text-anchor="middle">GameEvents</text>
+  <text x="360" y="164" fill="#9fd8ee" font-size="11" text-anchor="middle">12 C# actions</text>
+  <line x1="190" y1="150" x2="270" y2="150" stroke="#35566f" stroke-width="1.6" marker-end="url(#ar)"/>
+  <g font-size="12" fill="#10203a">
+    <rect x="530" y="18" width="176" height="40" rx="8" fill="#eaf4fb"/><text x="618" y="43" text-anchor="middle">HudPanel / RoundTransition</text>
+    <rect x="530" y="72" width="176" height="40" rx="8" fill="#eaf4fb"/><text x="618" y="97" text-anchor="middle">AudioDirector</text>
+    <rect x="530" y="126" width="176" height="40" rx="8" fill="#eaf4fb"/><text x="618" y="151" text-anchor="middle">ScreenShake / Shockwave</text>
+    <rect x="530" y="180" width="176" height="40" rx="8" fill="#eaf4fb"/><text x="618" y="205" text-anchor="middle">MainMenuPanel / PausePanel</text>
+    <rect x="530" y="234" width="176" height="40" rx="8" fill="#eaf4fb"/><text x="618" y="259" text-anchor="middle">SaveSystem</text>
+  </g>
+  <g stroke="#35566f" stroke-width="1.4" fill="none" marker-end="url(#ar)">
+    <line x1="450" y1="135" x2="530" y2="38"/>
+    <line x1="450" y1="145" x2="530" y2="92"/>
+    <line x1="450" y1="150" x2="530" y2="146"/>
+    <line x1="450" y1="157" x2="530" y2="200"/>
+    <line x1="450" y1="168" x2="530" y2="254"/>
+  </g>
+  <text x="360" y="228" font-size="11" fill="#35566f" text-anchor="middle">subscribers never reference gameplay classes</text>
+</svg>
+<p>یک نکتهٔ عملی: چون همهٔ مشترک‌ها ایستا ثبت می‌شوند، بین دو صحنهٔ آزمون ممکن است مشترکِ صحنهٔ قبلی بماند و رویداد را دو بار پردازد. <span class="ltr">GameEvents.ResetAll</span> همان کار را می‌کند که <span class="ltr">Teardown</span> انتظار دارد: فهرست مشترک‌ها را خالی می‌کند تا آزمون بعدی از صفر شروع شود.</p>
+
+<h2>۵. چرخهٔ مرحله، راند و ذخیره</h2>
+<p>شروع یک راند از رویداد <span class="ltr">RoundChanged</span> آغاز می‌شود. <span class="ltr">WaveRunner</span> دارایی موج آن راند را از مرحله می‌خواند، استخرها را گرم می‌کند و آرایش را روی نقاط ورود می‌چیند. تا خالی‌شدن آخرین مرغ (یا آخرین سیارک در موج سیارک) راند تمام نمی‌شود؛ در موج غول هم مرگ غول مستقیماً <span class="ltr">BossDefeated</span> را صدا می‌زند.</p>
+<p>بین «آخرین دشمن مُرد» تا «راند بعدی شروع شد» یک دروازهٔ زمانی ۱٫۵ ثانیه‌ای هست. دلیلش ساده است: ذرات انفجار و پرِ مرغ هنوز در هوا هستند و اگر بلافاصله بررسی شود، شمارشگرِ دشمنان زنده صفر است ولی بازی تازه آن صفر را ساخته است. پس <span class="ltr">clearCheckAt</span> روی <span class="ltr">Time.time + 1.5</span> تنظیم می‌شود و بعد از آن مهلت، یک بار بررسی می‌شود.</p>
+<p>مسیرهای ورود و خروج بازی این‌طورند:</p>
+<table>
+  <tr><th style="width:22%">فرمان</th><th>کاری که می‌کند</th></tr>
+  <tr><td><span class="ltr">NewGame</span></td><td>همه چیز به مقدار اولیه: مرحلهٔ ۰، راند ۱، امتیاز ۰، سه جان، دو موشک، قدرت ۱ - سپس صحنهٔ مرحلهٔ اول و نوشتن ذخیره</td></tr>
+  <tr><td><span class="ltr">ContinueGame</span></td><td>فایل را می‌خواند؛ اگر نبود هیچ کاری نمی‌کند. مرحله و راند از فایل برمی‌گردد، جان همیشه سه است و راند در انتظار را صحنهٔ جدید تحویل می‌گیرد</td></tr>
+  <tr><td><span class="ltr">RoundCleared</span></td><td>۲۵۰ امتیاز جایزه، یک راند جلو، نوشتن ذخیره و میان‌پردهٔ «<span class="ltr">STAGE n - ROUND m</span>»</td></tr>
+  <tr><td><span class="ltr">BossDefeated</span></td><td>اگر مرحلهٔ بعدی هست: مرحله جلو، راند روی ۱، ذخیره و بارگذاری صحنهٔ بعد. اگر نبود: <span class="ltr">Victory</span></td></tr>
+  <tr><td><span class="ltr">GameOver</span></td><td>ذخیره به راند ۱ همان مرحله برمی‌گردد تا <span class="ltr">Retry</span> از اولِ همان مرحله شروع کند</td></tr>
+  <tr><td><span class="ltr">QuitToMenu</span></td><td>اگر بازی در جریان بود وضعیت زنده را ذخیره می‌کند؛ اگر صفحهٔ پیروزی باز بود، عمداً چیزی نمی‌نویسد تا فایل پاک‌شده برنگردد</td></tr>
+  <tr><td><span class="ltr">Victory</span></td><td><span class="ltr">SaveSystem.Delete()</span> و فاز پیروزی؛ <span class="ltr">Continue</span> در منو خاموش می‌شود</td></tr>
+</table>
+<p>قالب فایل ذخیره یک <span class="ltr">JSON</span> پنج‌فیلدی است: <span class="ltr">levelIndex</span>، <span class="ltr">round</span>، <span class="ltr">score</span>، <span class="ltr">missiles</span> و <span class="ltr">powerLevel</span>. برای آزمون‌ها یک متغیر محیطی <span class="ltr">CHICKENSTORM_SAVE_PATH</span> گذاشته شده که مسیر را جای دیگر می‌برد؛ بدونهٔ آزمون‌های زنده می‌توانند یک فایل آزمایشی را بارها بنویسند و پاک کنند، بی آنکه ذخیرهٔ واقعی کاربر دست بخورد.</p>
+
+<h2>۶. داده‌محوری با <span class="ltr">ScriptableObject</span></h2>
+<p>هیچ عددی از گیم‌پلی در کد سخت نشده است، به‌جز نه ثابتِ قانون بازی در <span class="ltr">GameRules</span> (سه جان، دو موشک، سقف قدرت ۳، سقف موشک ۹، ۱٫۶ ثانیه مصونیت، ۰٫۳۴ غذا هر قطعه، ۱۵ آسیب موشک به سیارک، ۲۰٪ آسیب موشک به غول، ۲۵۰ امتیاز پایان راند و جدول امتیاز نژادها).</p>
+<table>
+  <tr><th style="width:20%">دارایی</th><th style="width:40%">فیلدها</th><th>تعداد</th></tr>
+  <tr><td><span class="ltr">LevelDataSO</span></td><td>شماره، عنوان، نام صحنه، نام محیط، تعداد راند، ضریب سرعت، موسیقی، نقاط ورود و فهرست موج‌ها</td><td>۳</td></tr>
+  <tr><td><span class="ltr">WaveDataSO</span></td><td>شمارهٔ راند، نژاد، تعداد، جان، سرعت، الگوی ورود، الگوی آتش، فاصلهٔ تخم‌گذاری، احتمال شیرجه، احتمال هدیه، احتمال غذا، تعداد و جان سیارک، پرچم غول و جان غول</td><td>۲۲</td></tr>
+  <tr><td><span class="ltr">WeaponDataSO</span></td><td>نام، الگو، تعداد گلوله، پراکندگی، فاصلهٔ شلیک، آسیب، سرعت گلوله و تکسچر دهانه</td><td>۳</td></tr>
+</table>
+<table>
+  <tr><th style="width:16%">مرحله</th><th style="width:22%">عنوان</th><th style="width:12%">راند</th><th style="width:16%">ضریب سرعت</th><th>موج‌ها</th></tr>
+  <tr><td>۱</td><td><span class="ltr">Farm Fields</span></td><td>۵</td><td>۱٫۰</td><td>چهار موج مرغ <span class="ltr">Layer</span> با ۱ تا ۲ سیارک در هر موج + غول با ۶۰ جان</td></tr>
+  <tr><td>۲</td><td><span class="ltr">Asteroid Belt</span></td><td>۷</td><td>۱٫۲۵</td><td>سه موج <span class="ltr">Jetpack</span>، دو موج <span class="ltr">Gem</span>، دو موج <span class="ltr">Mecha</span> - در شش موج از هفت موج سیارک هم هست + غول با ۹۵ جان</td></tr>
+  <tr><td>۳</td><td><span class="ltr">Deep Void</span></td><td>۱۰</td><td>۱٫۵</td><td>ده موج با ۱۴ تا ۲۴ مرغ از چهار نژاد و جان ۲ تا ۴؛ در نه موج سیارک هم هست + غول با ۱۵۰ جان</td></tr>
+</table>
+<p>هفت نژاد مرغ وجود دارد: <span class="ltr">Layer</span>، <span class="ltr">Jetpack</span>، <span class="ltr">Gem</span>، <span class="ltr">Mecha</span>، <span class="ltr">Space</span>، <span class="ltr">Tank</span> و <span class="ltr">Helper</span> که امتیازهای ۱۰۰ تا ۴۰۰ را به خودِ نژاد نسبت می‌دهند. رفتار همه یکی است - ورود، جای‌گیری، تخم، شیرجه - و نژاد فقط تکسچر، جان، سرعت و احتمال‌ها را عوض می‌کند؛ همین باعث می‌شود افزودن نژاد دهم یک کار داده‌ای باشد نه کدنویسی.</p>
+
+<h2>۷. سیستم ورودی</h2>
+<p>فایل <span class="ltr">Assets/Settings/ChickenInput.inputactions</span> دو نقشه دارد. نقشهٔ <span class="ltr">Ship</span> چهار اکشن: <span class="ltr">Move</span> (یک بردار از <span class="ltr">WASD</span> و کلیدهای جهت‌نما)، <span class="ltr">FirePrimary</span> (نگه‌داشتن <span class="ltr">Space</span> یا چپ‌کلیک)، <span class="ltr">FireSecondary</span> (فقط لبهٔ <span class="ltr">Left Shift</span> یا راست‌کلیک، تا یک بار نگه‌داشتن یک موشک خرج نکند) و <span class="ltr">Pause</span> (<span class="ltr">Esc</span> یا <span class="ltr">P</span>). نقشهٔ <span class="ltr">UI</span> با <span class="ltr">EventSystem</span> و <span class="ltr">InputSystemUIInputModule</span> به دکمه‌های منو وصل است، پس با جهت‌نما و <span class="ltr">Enter</span> هم می‌توان بازی را شروع کرد.</p>
+<p><span class="ltr">ShipControls</span> تنها کلاسی است که اکشن‌ها را می‌خواند و بقیهٔ بازی فقط با <span class="ltr">ReadMove()</span>، <span class="ltr">FireHeld()</span> و <span class="ltr">SecondaryPressed()</span> کار دارند. همین کلاس سه عضو آزمایشی هم دارد (<span class="ltr">SimulatedMove</span>، <span class="ltr">SimulateFire</span>، <span class="ltr">SimulateSecondaryEdge</span>) که به آزمون‌ها و به رانندهٔ زنده اجازه می‌دهد بدون کیبورد واقعی ورودی بدهند؛ وقتی مقدار صفر باشند، همان ورودی واقعی خوانده می‌شود.</p>
+
+<h2>۸. بازیکن: جان، قدرت، سلاح و موشک</h2>
+<p><span class="ltr">ShipController</span> حرکت را می‌خواند، سرعت را روی موقعیت اعمال می‌کند و نتیجه را بین نیم‌عرض و نیم‌ارتفاع دید دوربین نگه می‌دارد؛ سفینه هرگز از لبه بیرون نمی‌رود. <span class="ltr">ShipHealth</span> با هر ضربه یک جان کم می‌کند، پنجرهٔ مصونیت ۱٫۶ ثانیه‌ای را روشن می‌کند و سطح قدرت را یکی بالا می‌برد (سقف ۳، هیچ‌وقت پایین نمی‌آید). در پنجرهٔ مصونیت بدنه چشمک می‌زند و ضربهٔ دوباره شمارش نمی‌شود.</p>
+<p>سلاح اصلی سه سطح دارد که از سه دارایی <span class="ltr">WeaponDataSO</span> خوانده می‌شود: <span class="ltr">Pea Blaster</span> با یک گلولهٔ عمودی، <span class="ltr">Twin Pea Blaster</span> با دو گلولهٔ موازی و <span class="ltr">Scatter Cluck</span> با سه گلوله در پنجهٔ ۲۲ درجه. فاصلهٔ شلیک (۰٫۳۰ تا ۰٫۲۲ ثانیه)، آسیب و سرعت گلوله (۱۳ تا ۱۵ واحد در ثانیه) هم از همان فایل می‌آید.</p>
+<p>سلاح دوم موشک پاک‌کنندهٔ صفحه است. <span class="ltr">MissileLauncher.Detonate</span> یک موج انفجار از مرکز سفینه می‌فرستد، یک موشک کم می‌کند و سپس: تمام تخم‌های در حال سقوط را برمی‌گرداند، مرغ‌های معمولی را یک‌جا می‌کشد (بدون امتیاز اضافه، همان «کشتن آنی» خواسته‌شده)، به هر سیارک ۱۵ آسیب می‌دهد و ۲۰٪ از جان غول را می‌گیرد. دو شمارندهٔ ایستا (<span class="ltr">ScreenBomb.EggsCleared</span> و <span class="ltr">ChickensCleared</span>) نگه داشته می‌شوند تا آزمون‌ها بتوانند تعدادِ پاک‌شده‌ها را دقیق اندازه بگیرند.</p>
+<p>خوراکی‌ها دو نوع‌اند: همبرگر و ران مرغ که هر کدام ۰٫۳۴ به نوار غذا اضافه می‌کنند. سه قطعه نوار را پر می‌کند و نوارِ پر دقیقاً یک موشک می‌دهد (سقف ۹). جعبهٔ هدیه هم با احتمال ۶٪ از مرغ‌ها می‌افتد - و نژاد <span class="ltr">Gem</span> همیشه آن را می‌اندازد - و سطح قدرت را بالا می‌برد.</p>
+
+<h2>۹. دشمن‌ها: ورود، آرایش، تخم و شیرجه</h2>
+<p>هر مرغ سه حالت دارد: <span class="ltr">Entering</span> (از نقطهٔ ورود به جایگاه خود پرواز می‌کند)، <span class="ltr">Formation</span> (با آرایش به دو طرف جاروب می‌کند و تخم می‌اندازد) و <span class="ltr">Diving</span> (با سرعت به سمت سفینه شیرجه می‌زند و اگر از صفحه بیرون رفت، برمی‌گردد). چهار الگوی ورود در دادهٔ موج قابل انتخاب است: <span class="ltr">GridDrop</span>، <span class="ltr">Sweep</span>، <span class="ltr">Zigzag</span> و <span class="ltr">SideSlide</span>؛ نقاط ورودِ خودِ آرایش هم در <span class="ltr">LevelDataSO.entryWaypoints</span> است، پس مرحلهٔ دوم می‌تواند از کناری وارد شود که مرحلهٔ اول هرگز از آن وارد نمی‌شد.</p>
+<p>تخم‌ها با <span class="ltr">FallingDrift</span> می‌افتند و کمی به کن لغزیدن دارند، بنابراین پیش‌بینی‌شان دقیقاً عمودی نیست. برخورد تخم یا مرغِ شیرجه‌زننده با بدنه همان <span class="ltr">TakeDamage</span> را می‌زند.</p>
+<p>موج سیارک ساختار دیگری دارد: سیارک‌ها با چرخش از بالا می‌آیند، به گلوله و به سفینه برخورد می‌کنند، جانِ خودشان از فیلد <span class="ltr">asteroidHealth</span> در همان دارایی موج خوانده می‌شود و با هر خرد‌شدن به تکه‌های کوچک‌تر تقسیم می‌شوند. یک راند سیارکی با همان <span class="ltr">WaveDataSO</span> تعریف می‌شود و هیچ کد مخصوصی ندارد.</p>
+
+<h2>۱۰. غول و ماشین حالت</h2>
+<p>غول هر مرحله یک نمونهٔ <span class="ltr">BossController</span> است با نوار سلامت بالای صفحه. جانِ آن از فیلد <span class="ltr">bossHealth</span> دارایی موج آخر می‌آید و هر تغییرش از رویداد <span class="ltr">BossHealthChanged</span> به <span class="ltr">HUD</span> می‌رسد.</p>
+<p>فازها با الگوی <span class="ltr">State</span> نوشته شده‌اند: یک <span class="ltr">enum</span> به نام <span class="ltr">BossPhase</span> و سه کلاس فاز که هر سه <span class="ltr">Enter</span>، <span class="ltr">Tick</span> و <span class="ltr">Exit</span> دارند. تعویض فاز در آستانه‌های ۶۵٪ و ۳۰٪ انجام می‌شود و همیشه <span class="ltr">Exit</span> فاز قبلی صدا زده می‌شود، پس الگوی آتشِ فاز قبلی در هوا معلق نمی‌ماند.</p>
+<table>
+  <tr><th style="width:16%">فاز</th><th style="width:24%">آستانهٔ جان</th><th>رفتار</th></tr>
+  <tr><td><span class="ltr">Barrage</span></td><td>بالای ۶۵٪</td><td> رگبار تخم هدف‌دار با ریتم منظم؛ حرکت سینوسی آرام</td></tr>
+  <tr><td><span class="ltr">Assault</span></td><td>۳۰٪ تا ۶۵٪</td><td>شلیک سریع‌تر + احضار مرغ‌های <span class="ltr">Helper</span> که شیرجه می‌زنند</td></tr>
+  <tr><td><span class="ltr">Enraged</span></td><td>زیر ۳۰٪</td><td>باران حلقوی تخم، احضار پیوسته و بدون وقفه؛ سرعت حرکت بیشتر</td></tr>
+</table>
+<p>ضریب سرعت فاز در معادلهٔ حرکت دیده می‌شود: هرچه فاز بالاتر، هم بسامد نوسان و هم دامنهٔ جابه‌جایی افقی بیشتر می‌شود، پس غول در فاز آخر واقعاً تندتر است، نه فقط پرخون‌تر.</p>
+
+<h2>۱۱. استخر شیء</h2>
+<p><span class="ltr">ObjectPool</span> به‌کلیدِ پریفب نگه داشته می‌شود. نمونه‌ها روی یک نگه‌دارندهٔ <span class="ltr">DontDestroyOnLoad</span> می‌نشینند تا با بارگذاری صحنهٔ بعدی از دست نروند؛ خودِ نگه‌دارنده فقط در حالت بازی روی همان شیء <span class="ltr">DontDestroyOnLoad</span> می‌زند، چون در آزمون‌های ویرایشی این فراخوانی مجاز نیست.</p>
+<p>قاعدهٔ تکلیف <span class="ltr">StopAction = Disable</span> است: <span class="ltr">Get</span> شیء را روشن و در موقعیت می‌گذارد، ذراتش را <span class="ltr">Clear</span> و <span class="ltr">Play</span> می‌کند؛ <span class="ltr">Release</span> ذرات را با <span class="ltr">StopEmittingAndClear</span> می‌خواباند، شیء را خاموش و به ریشهٔ استخر برمی‌گرداند. استخرها در شروع صحنه گرم می‌شوند، پس در جریان بازی هیچ <span class="ltr">Instantiate</span> رخ نمی‌دهد.</p>
+<div class="note">یک باگ واقعی که همین‌جا گرفته شد: اگر تولیدکننده‌ای شیئی را که قبلاً ترخیص شده دوباره <span class="ltr">Release</span> کند، همان نمونه دو بار در پشتهٔ آزاد می‌نشیند و استخر یک <span class="ltr">GameObject</span> را هم‌زمان به دو جای صفحه می‌دهد. حالا یک مجموعهٔ <span class="ltr">retired</span> نگهبان هست: <span class="ltr">Release</span> دوباره‌ای ثبت نمی‌شود و <span class="ltr">Get</span> آن را از فهرست آزاد می‌کند. آزمون <span class="ltr">Releasing_Twice_Does_Not_Duplicate_The_Pool_Entry</span> دقیقاً همین را می‌سنجد.</div>
+
+<h2>۱۲. رابط کاربری</h2>
+<p>پنج صفحه با <span class="ltr">Canvas</span> در حالت <span class="ltr">Screen Space Overlay</span> و <span class="ltr">CanvasScaler</span> روی مرجع ۱۲۸۰×۷۲۰ ساخته می‌شوند. همهٔ دکمه‌ها با <span class="ltr">Button</span> و <span class="ltr">TextMeshPro</span>-نمای <span class="ltr">Text</span> هستند و با سیستم ورودی جدید ناوبری می‌شوند.</p>
+<table>
+  <tr><th style="width:22%">صفحه</th><th>اعضا</th></tr>
+  <tr><td>منوی اصلی</td><td>عنوان، راهنمای ذخیره، چهار دکمه (<span class="ltr">NEW GAME</span> / <span class="ltr">CONTINUE</span> / <span class="ltr">SETTINGS</span> / <span class="ltr">QUIT</span>) و پنل تنظیمات با دو لغزندهٔ صدا</td></tr>
+  <tr><td><span class="ltr">HUD</span></td><td>امتیاز، مرحله و راند، موشک‌ها، سه نشان جان، نوار غذا و نوار سلامت غول که فقط در موج غول روشن می‌شود</td></tr>
+  <tr><td>میان‌پردهٔ راند</td><td>یک <span class="ltr">CanvasGroup</span> با محوشدن تدریجی که متن «<span class="ltr">STAGE n - ROUND m</span>» را نشان می‌دهد</td></tr>
+  <tr><td>توقف</td><td>پس‌زمینهٔ تیره با سه دکمهٔ <span class="ltr">RESUME</span>، <span class="ltr">RESTART STAGE</span> و <span class="ltr">SAVE &amp; QUIT TO MENU</span></td></tr>
+  <tr><td>پایان بازی</td><td>امتیاز نهایی، <span class="ltr">RETRY ROUND 1</span> و <span class="ltr">MAIN MENU</span></td></tr>
+  <tr><td>پیروزی</td><td>متن پایان دور و یک دکمهٔ بازگشت به منو؛ فایل ذخیره پیش از نمایش این صفحه پاک شده است</td></tr>
+</table>
+<p>تنظیمات موسیقی و افکت در <span class="ltr">PlayerPrefs</span> با کلیدهای <span class="ltr">ChickenStorm.Music</span> و <span class="ltr">ChickenStorm.Sfx</span> می‌مانند و <span class="ltr">AudioDirector</span> همان‌ها را در <span class="ltr">Awake</span> برمی‌گرداند.</p>
+
+<h2>۱۳. افکت‌های دیداری و صدا</h2>
+<p>پس‌زمینه دو لایه ستاره است که فرزند دوربین‌اند و با سرعت‌های ۰٫۲۵ و ۰٫۷ در ثانیه پایین می‌روند؛ چون ضریب سرعت هر مرحله متفاوت است، حس سرعت بین مراحل عوض می‌شود. غیر از ستارگان: پرِ مرغ هنگام کشتن، موج انفجارِ هلالی برای موشک، لرزش دوربین هنگام آسیب و انفجار، چشمک قرمز بدنه در پنجرهٔ مصونیت و <span class="ltr">Bloom</span> روی تکسچرهای روشن.</p>
+<p><span class="ltr">Bloom</span> در پروفایل حجم سراسری هر صحنه روشن است و در ویرایشگر همان درخشش را روی تکسچرهای روشن می‌دهد. یک نکتهٔ ساخت که در آزمون بی‌روابط پیدا شد: در فایل اجرایی <span class="ltr">URP</span> این شیدر را نگه نمی‌دارد و لاگ بازیکن می‌گوید «<span class="ltr">PostProcessing render passes will not execute</span>». تلاش برای نگه‌داشتن شیدر با افزودن به فهرست <span class="ltr">Always Included Shaders</span> هم در این نسخه بی‌اثر بود - ارجاع از دارایی <span class="ltr">PostProcessData</span> خود بسته می‌آید و نه از راه <span class="ltr">Shader.Find</span> - و همان تلاش بی‌فایده از کد حذف شد. نتیجه فقط این است که درخششِ افکت در خروجی دیده نمی‌شود؛ گیم‌پلی، رابط کاربری و فریم‌ریت دست‌نخورده‌اند و تمام تصاویر این گزارش از همان فایل اجرایی گرفته شده‌اند.</p>
+<p>صدا از یک <span class="ltr">AudioDirector</span> ماندگار پخش می‌شود. گیم‌پلی فقط نام کلیپ را روی رویداد <span class="ltr">SoundRequested</span> می‌فرستد و دایرکتور آن را از دیکشنری نام→کلیپ پیدا می‌کند؛ دو منبع دارد: یکی برای موسیقی حلقوی و یکی برای افکت‌ها. چهار موسیقی جداگانه برای منو و سه مرحله ساخته شده، به‌علاوهٔ هجده افکت صوتی: دو نوع شلیک، شلیک موشک، تخم‌گذاری و ترکیدن تخم، مرگ مرغ، انفجار، مرگ سیارک، سه صدای غول (آتش، فاز، مرگ)، احضار، شیرجه، سه صدای برداشتن، برخورد سفینه و کلیک رابط کاربری.</p>
+
+<h2>۱۴. خط تولید دارایی و نحوهٔ اجرا</h2>
+<p>هیچ دارایی دستی در پروژه نیست. <span class="ltr">PixelCanvas</span> تکسچرها را پیکسل‌به‌پیکسل می‌کشد، <span class="ltr">SpriteWriter</span> آن‌ها را <span class="ltr">PNG</span> می‌نویسد و وارد می‌کند (نوع <span class="ltr">Sprite</span>، فیلتر <span class="ltr">Point</span، بدون فشرده‌سازی)، <span class="ltr">ChickenAudio</span> موج‌ها را با ترکیب سینوس/مربع و پوش‌نویز تولید می‌کند، <span class="ltr">ChickenData</span> دارایی‌های داده را می‌سازد، <span class="ltr">ChickenPrefabs</span> پریفب‌ها را می‌چیند و <span class="ltr">ChickenScenes</span> چهار صحنه را با دوربین، ستارگان، سفینه، موج‌ران و پنل‌های رابط کاربری پر می‌کند. <span class="ltr">ChickenPipeline</span> تنظیمات پروژه، برچسب‌ها، صحنه‌های ساخت و فرمان‌های خروجی را در دست دارد.</p>
+<p>راه اول، اجرای فایل آماده: در لینوکس داخل <span class="ltr">Build/Linux</span> فایل <span class="ltr">ChickenStorm</span> را اجرا کن (اگر مجوز نداشت اول <span class="ltr">chmod +x ChickenStorm</span>). راه دوم از یونیتی: پوشهٔ <span class="ltr">game3</span> را با <span class="ltr">Unity 6000.6.3f1</span> باز کن، از منو <span class="ltr">ChickenStorm &gt; Setup Project</span> را بزن و صحنهٔ <span class="ltr">Assets/Scenes/MainMenu.unity</span> را پخش کن.</p>
+<table>
+  <tr><th>کلید</th><th>کارکرد</th></tr>
+  <tr><td><span class="ltr">A</span> / <span class="ltr">D</span> یا فلش چپ و راست</td><td>حرکت سفینه (محدود به لبه‌های صفحه)</td></tr>
+  <tr><td><span class="ltr">Space</span> یا کلیک چپ</td><td>شلیک اصلی؛ نگه‌داشتن ادامه می‌دهد</td></tr>
+  <tr><td><span class="ltr">Left Shift</span> یا کلیک راست</td><td>موشک پاک‌کنندهٔ صفحه (یک موشک خرج می‌کند)</td></tr>
+  <tr><td><span class="ltr">Esc</span> یا <span class="ltr">P</span></td><td>توقف و منوی توقف</td></tr>
+  <tr><td>جهت‌نما + <span class="ltr">Enter</span></td><td>حرکت و انتخاب در دکمه‌های منوها</td></tr>
+</table>
+
+<h2>۱۵. نتایج و آزمون</h2>
+<p>اعداد این بخش از اجرای فایل آمادهٔ لینوکس ثبت شده‌اند، نه از روی حدس. یک اسکریپتِ راه‌انداز داخل بازی، مرحله‌به‌مرحله جلو می‌رود، بعد از هر کار ادعا می‌زند و نتیجه را در لاگ می‌نویسد؛ تصویر هم دقیقاً در فریمِ همان ادعا گرفته می‌شود. آزمون‌های خودِ پروژه ۷ مورد در حالت ویرایشگر و ۱۴ مورد در حالت بازی هستند و هر ۲۱ سبزند. اجرای زنده ۳۷ ادعا و ۱۶ تصویر داشت و هیچ ادعایی شکست نخورد.</p>
+<table>
+  <tr><th style="width:34%">کاری که انجام شد</th><th>چیزی که اجرا نشان داد</th></tr>
+  <tr><td>ورود به مرحلهٔ ۱ با <span class="ltr">NEW GAME</span></td><td>فاز <span class="ltr">Playing</span>، آرایش اول ۱۲ مرغ، ذخیره روی <span class="ltr">levelIndex=0</span> و <span class="ltr">round=1</span></td></tr>
+  <tr><td>نگه‌داشتن جهت چپ</td><td>سفینه ۹ واحد جابه‌جا شد و به لبهٔ صفحه رسید</td></tr>
+  <tr><td>نگه‌داشتن شلیک</td><td>سه گلولهٔ فعال در هوا؛ استخر شیء از صفر پر شده بود</td></tr>
+  <tr><td>تخم‌گذاری هشت مرغ</td><td>۱۵ تخم هم‌زمان روی صفحه</td></tr>
+  <tr><td>موشک در مرکز صفحه</td><td>۱۲ مرغ کشته، ۱۴ تخم پاک و شمارندهٔ موشک از ۲ به ۱</td></tr>
+  <tr><td>خالی شدن آرایش</td><td>راند ۱ به ۲ رفت و همان لحظه در فایل ذخیره نشست</td></tr>
+  <tr><td>زدن <span class="ltr">Esc</span> و سپس ادامه</td><td><span class="ltr">timeScale=0</span> و پنل توقف روی صفحه؛ با ادامه زمان برگشت و پنل رفت</td></tr>
+  <tr><td>یک آسیب مستقیم</td><td>جان از ۳ به ۲ و سطح قدرت از ۱ به ۲</td></tr>
+  <tr><td>تمام شدن جان‌ها</td><td>فاز <span class="ltr">GameOver</span>، ذخیره به راند ۱ برگشت و صفحهٔ پایان با امتیاز ۱۸۵۰ باز شد</td></tr>
+  <tr><td><span class="ltr">RETRY ROUND 1</span></td><td>جان ۳، قدرت ۱، راند ۱، امتیاز ۱۸۵۰ مانده، ۱۲ مرغ تازه، سفینه در <span class="ltr">y=-4.70</span> و صفحهٔ پایان بسته</td></tr>
+  <tr><td>خروج به منو و <span class="ltr">NEW GAME</span></td><td>جان ۳، موشک ۲، امتیاز ۰ و آرایش تازه</td></tr>
+  <tr><td><span class="ltr">CONTINUE</span> روی ذخیرهٔ راند ۵ٔ مرحلهٔ ۱</td><td>غول ظاهر شد؛ کشتنش مرحله را به ۲ برد و <span class="ltr">levelIndex=1</span> را ذخیره کرد</td></tr>
+  <tr><td><span class="ltr">CONTINUE</span> روی ذخیرهٔ راند ۱۰ٔ مرحلهٔ ۳</td><td>غول نهایی؛ با مرگش فاز <span class="ltr">Victory</span>، امتیاز ۲۲۰۰۰ و فایل ذخیره پاک</td></tr>
+  <tr><td>بعد از پیروزی، <span class="ltr">NEW GAME</span></td><td>مرحلهٔ ۰، راند ۱، جان ۳ و امتیاز ۰ - دور بعدی از صفر شروع می‌شود</td></tr>
+</table>
+<p>هر دو مسیر ریست آزموده شد، چون خطر اصلی آنجاست: زمان در توقف روی صفر می‌ایستد و صحنه باید در همان فریمِ بارگذاریِ دوباره همگام شود، وگرنه آرایش، سیارک‌ها و سفینه روی موقعیتِ دورِ قبل کاشته می‌شوند. ادعاهای «<span class="ltr">retry restores the run state</span>» و «<span class="ltr">fresh run resets everything</span>» دقیقاً همین را می‌سنجند: جان، قدرت، راند، موشک و امتیاز به حالت اول برمی‌گردند و آرایشِ تازه دوباره شمرده می‌شود.</p>
+<p>این اجرای زنده چهار باگی را گرفت که با آزمون منطقیِ تنها دیده نمی‌شدند:</p>
+<ul>
+  <li>مسیر بارگذاری اسپرایت در خط تولید دارایی اشتباه بود و همهٔ <span class="ltr">SpriteRenderer</span>ها اسپرایت <span class="ltr">null</span> می‌گرفتند؛ بازی از نظر منطق کامل کار می‌کرد ولی صفحه سیاه بود. حالا هر ارجاعِ نبوده با <span class="ltr">LogError</span> گزارش می‌شود تا این حالت دوباره بی‌صدا نماند.</li>
+  <li>والد <span class="ltr">HUD</span> <span class="ltr">RectTransform</span> نداشت، پس همهٔ برچسب‌ها روی یک نقطه می‌افتادند.</li>
+  <li>پنل‌های توقف، پایان و پیروزی در <span class="ltr">Start</span> خودشان را خاموش می‌کردند و همان‌جا در <span class="ltr">OnDisable</span> از رویداد فاز هم جدا می‌شدند؛ یعنی بعد از اولین پنهان‌شدن دیگر هیچ‌وقت روشن نمی‌شدند و صفحهٔ توقف و صفحهٔ پایان در فایل اجرایی اصلاً نمی‌آمدند. عضوگیری به <span class="ltr">Awake</span> و <span class="ltr">OnDestroy</span> منتقل شد و دو آزمونِ حالتِ بازیِ تازه همین را می‌پاید: اینکه پنل با هر توقف روشن و با ادامه خاموش شود، و اینکه صفحهٔ پایان و صفحهٔ پیروزی روی صحنه بیایند.</li>
+  <li>بنر «<span class="ltr">STAGE n - ROUND m</span>» اگر هنوز باز بوده باشد، روی دکمهٔ صفحهٔ پیروزی می‌افتاد؛ حالا با خروج از فاز <span class="ltr">Playing</span> خاموش می‌شود.</li>
+</ul>
+<p>خروجی ویندوز در این محیط ساخته نمی‌شود: ماژول <span class="ltr">StandaloneWindows64</span> نصب نیست و یونیتی فقط هدف لینوکس ۶۴-بیت را می‌سازد، پس فایل ویندوز در این بسته نیست و تمام آزمون‌ها روی همان فایل اجرایی لینوکس انجام شده‌اند.</p>
+</div>
+
+<div class="page gallery">
+<h2>۱۶. تصاویر اجرا</h2>
+<div class="grid">
+  <figure><img class="shot" src="images/01-menu.png" alt=""><figcaption>منوی اصلی: چهار دکمه، راهنمای ذخیره و مرغ خوش‌آمدگو</figcaption></figure>
+  <figure><img class="shot" src="images/02-settings.png" alt=""><figcaption>پنل تنظیمات با دو لغزندهٔ موسیقی و افکت</figcaption></figure>
+  <figure><img class="shot" src="images/03-stage1-flock.png" alt=""><figcaption>آرایش اول مرحلهٔ ۱: دوازده مرغ، میان‌پردهٔ مرحله و <span class="ltr">HUD</span> کامل</figcaption></figure>
+  <figure><img class="shot" src="images/04-shooting.png" alt=""><figcaption>سه گلوله در پرواز از سفینه</figcaption></figure>
+  <figure><img class="shot" src="images/05-eggs.png" alt=""><figcaption>پانزده تخم هم‌زمان روی صفحه</figcaption></figure>
+  <figure><img class="shot" src="images/06-blast.png" alt=""><figcaption>موشک: آرایش پاک‌شده، دود، جعبهٔ هدیه و موشک از ۲ به ۱</figcaption></figure>
+  <figure><img class="shot" src="images/07-round2.png" alt=""><figcaption>راند ۲ با آرایش تازه و سفینهٔ جابه‌جا شده</figcaption></figure>
+  <figure><img class="shot" src="images/08-pause.png" alt=""><figcaption>منوی توقف روی صحنهٔ یخ‌زده با سه دکمه</figcaption></figure>
+  <figure><img class="shot" src="images/09-power-up.png" alt=""><figcaption>بعد از یک آسیب: دو جان و سطح قدرت ۲</figcaption></figure>
+  <figure><img class="shot" src="images/10-gameover.png" alt=""><figcaption>صفحهٔ پایان با امتیاز نهایی ۱۸۵۰ و دکمهٔ راند ۱</figcaption></figure>
+  <figure><img class="shot" src="images/11-after-retry.png" alt=""><figcaption>کمی پس از <span class="ltr">RETRY</span>: جان ۳، قدرت ۱ و آرایش تازه</figcaption></figure>
+  <figure><img class="shot" src="images/12-fresh-run.png" alt=""><figcaption><span class="ltr">NEW GAME</span> از منو: همه‌چیز صفر و آرایش اول</figcaption></figure>
+  <figure><img class="shot" src="images/13-boss.png" alt=""><figcaption>غول مرحلهٔ ۱ با نوار سلامت سه‌فاز</figcaption></figure>
+  <figure><img class="shot" src="images/14-stage2.png" alt=""><figcaption>مرحلهٔ ۲ بعد از کشتن غولِ اول، با سرعت ۱٫۲۵ برابر</figcaption></figure>
+  <figure><img class="shot" src="images/15-reset-from-stage2.png" alt=""><figcaption>بازگشت به مرحلهٔ ۱ با <span class="ltr">NEW GAME</span> از میانهٔ مرحلهٔ ۲</figcaption></figure>
+  <figure><img class="shot" src="images/16-victory.png" alt=""><figcaption>پیروزی روی غول مرحلهٔ ۳: امتیاز ۲۲۰۰۰ و پاک شدن فایل ذخیره</figcaption></figure>
+</div>
+</div>
+
+</body>
+</html>
