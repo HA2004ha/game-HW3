@@ -14,7 +14,8 @@ namespace ChickenStorm.Tests
         [Test]
         public void Write_Read_RoundTrips_AllFields()
         {
-            var data = new SaveData(levelIndex: 2, round: 7, score: 12345, missiles: 4, powerLevel: 3);
+            var data = new SaveData(levelIndex: 2, round: 7, score: 12345, lives: 2, missiles: 4,
+                powerLevel: 3, food: 0.68f);
             SaveSystem.Write(data);
 
             Assert.IsTrue(SaveSystem.Exists());
@@ -23,14 +24,16 @@ namespace ChickenStorm.Tests
             Assert.AreEqual(2, loaded.levelIndex);
             Assert.AreEqual(7, loaded.round);
             Assert.AreEqual(12345, loaded.score);
+            Assert.AreEqual(2, loaded.lives);
             Assert.AreEqual(4, loaded.missiles);
             Assert.AreEqual(3, loaded.powerLevel);
+            Assert.AreEqual(0.68f, loaded.food, 0.001f);
         }
 
         [Test]
         public void Delete_RemovesSave()
         {
-            SaveSystem.Write(new SaveData(0, 1, 100, 2, 1));
+            SaveSystem.Write(new SaveData(0, 1, 100, 3, 2, 1, 0f));
             SaveSystem.Delete();
             Assert.IsFalse(SaveSystem.Exists());
             Assert.IsNull(SaveSystem.Read());
@@ -39,10 +42,12 @@ namespace ChickenStorm.Tests
         [Test]
         public void SaveFile_Is_Json_InPersistentPath()
         {
-            SaveSystem.Write(new SaveData(1, 3, 900, 2, 2));
+            SaveSystem.Write(new SaveData(1, 3, 900, 2, 2, 2, 0.34f));
             var text = System.IO.File.ReadAllText(SaveSystem.Path);
             StringAssert.Contains("\"round\": 3", text.Replace("\n", " ").Replace("  ", " "));
             StringAssert.Contains("levelIndex", text);
+            StringAssert.Contains("lives", text);
+            StringAssert.Contains("food", text);
             Assert.IsTrue(SaveSystem.Path.EndsWith("savedata.json"));
         }
     }
@@ -61,6 +66,25 @@ namespace ChickenStorm.Tests
         public void PowerLevel_Never_ExceedsMax()
         {
             Assert.AreEqual(3, GameRules.MaxPowerLevel);
+        }
+
+        [Test]
+        public void Every_Stage_Fields_A_Dive_Bomb_Round()
+        {
+            for (var i = 1; i <= 3; i++)
+            {
+                var level = UnityEditor.AssetDatabase.LoadAssetAtPath<LevelDataSO>(
+                    "Assets/Data/Levels/Level" + i + ".asset");
+                Assert.IsNotNull(level, "stage " + i + " data asset must exist");
+
+                var diveRounds = 0;
+                foreach (var wave in level.waves)
+                {
+                    if (wave != null && wave.fire == FirePattern.DiveBomb) diveRounds++;
+                }
+
+                Assert.GreaterOrEqual(diveRounds, 1, "stage " + i + " must field a dive-only round");
+            }
         }
     }
 

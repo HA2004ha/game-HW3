@@ -155,6 +155,9 @@ namespace ChickenStorm.EditorTools
                 .Set("giftPrefab", ChickenPrefabs.Load("GiftBox"))
                 .Set("foodPrefab", ChickenPrefabs.Load("FoodDrumstick"))
                 .Set("bossPrefab", ChickenPrefabs.Load("BossOverlord"))
+                .Set("featherPrefab", ChickenPrefabs.Load("FeathersFx"))
+                .Set("explosionPrefab", ChickenPrefabs.Load("ExplosionFx"))
+                .Set("shatterPrefab", ChickenPrefabs.Load("ShatterFx"))
                 .Apply();
 
             var canvas = BuildCanvas("UiCanvas");
@@ -213,6 +216,8 @@ namespace ChickenStorm.EditorTools
 
             var launcher = ship.AddComponent<MissileLauncher>();
             Wire.On(launcher).Set("blastFxPrefab", ChickenPrefabs.Load("ShockwaveFx")).Apply();
+
+            ChickenPrefabs.AttachExhaust(ship.transform);
 
             return ship;
         }
@@ -281,13 +286,13 @@ namespace ChickenStorm.EditorTools
         private static void BuildPausePanel(Transform canvas)
         {
             var root = OverlayPanel(canvas, "PausePanel", "PAUSED");
+            // No restart and no save here: the spec wants the pause menu to
+            // offer only Resume and Main Menu.
             var resume = MakeOverlayButton(root.transform, "Resume", "RESUME", 90f);
-            var restart = MakeOverlayButton(root.transform, "Restart", "RESTART STAGE", 0f);
-            var menu = MakeOverlayButton(root.transform, "Menu", "SAVE & QUIT TO MENU", -90f);
+            var menu = MakeOverlayButton(root.transform, "Menu", "QUIT TO MENU", -90f);
 
             var panel = root.gameObject.AddComponent<PausePanel>();
-            Wire.On(panel).Set("resumeButton", resume).Set("restartButton", restart)
-                .Set("menuButton", menu).Apply();
+            Wire.On(panel).Set("resumeButton", resume).Set("menuButton", menu).Apply();
         }
 
         private static void BuildGameOverPanel(Transform canvas)

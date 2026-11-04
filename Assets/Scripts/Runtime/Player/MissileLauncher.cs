@@ -43,6 +43,7 @@ namespace ChickenStorm
             }
 
             GameEvents.RaiseSound("missile");
+            GameEvents.RaiseSound("explosion");
             ScreenShake.Shake(0.6f, 0.45f);
         }
     }

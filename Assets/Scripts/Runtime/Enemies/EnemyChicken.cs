@@ -140,6 +140,7 @@ namespace ChickenStorm
             var egg = go.GetComponent<EggProjectile>();
             egg.SourcePrefab = eggPrefab;
             egg.Drop(new Vector2(Random.Range(-0.6f, 0.6f), -4.5f - speed));
+            GameEvents.RaiseSound("egg_lay");
         }
 
         public void Hit(int damage)

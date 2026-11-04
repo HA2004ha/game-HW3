@@ -109,14 +109,15 @@ namespace ChickenStorm
             Score = data.score;
             Missiles = data.missiles;
             PowerLevel = Mathf.Clamp(data.powerLevel, 1, GameRules.MaxPowerLevel);
-            Lives = GameRules.StartLives;
-            FoodProgress = 0f;
+            Lives = Mathf.Clamp(data.lives, 1, GameRules.StartLives);
+            FoodProgress = Mathf.Clamp01(data.food);
             PendingRound = Round;
 
             GameEvents.RaiseScore(Score);
             GameEvents.RaiseLives(Lives);
             GameEvents.RaiseMissiles(Missiles);
             GameEvents.RaisePower(PowerLevel);
+            GameEvents.RaiseFood(FoodProgress);
 
             SetPhase(GamePhase.Playing);
             Load(CurrentLevel);
@@ -163,10 +164,12 @@ namespace ChickenStorm
 
         public void GameOver()
         {
-            // The save is rewound to the start round of the level so Retry can resume there.
+            // The save is rewound to the fresh start of the level: round 1,
+            // three lives, basic weapon. Retry then just reloads that scene.
             Round = 1;
             PendingRound = 1;
-            SaveSystem.Write(Snapshot());
+            SaveSystem.Write(new SaveData(LevelIndex, 1, Score, GameRules.StartLives,
+                GameRules.StartMissiles, 1, 0f));
             SetPhase(GamePhase.GameOver);
         }
 
@@ -196,11 +199,8 @@ namespace ChickenStorm
 
         public void QuitToMenu()
         {
-            if (Phase == GamePhase.Playing || Phase == GamePhase.Paused)
-            {
-                SaveSystem.Write(Snapshot());
-            }
-
+            // No manual save: the pause menu must not let a player park an
+            // unfinished round. Continue picks up the last auto-saved round.
             SetPhase(GamePhase.Menu);
             Time.timeScale = 1f;
             SceneManager.LoadScene("MainMenu");
@@ -239,6 +239,10 @@ namespace ChickenStorm
             Lives = Mathf.Max(0, Lives - 1);
             GameEvents.RaiseLives(Lives);
             GameEvents.RaiseShipDamaged();
+
+            // A hit costs one weapon step, but never the basic single shot.
+            DemotePower();
+
             if (Lives <= 0) GameOver();
         }
 
@@ -246,6 +250,13 @@ namespace ChickenStorm
         {
             if (PowerLevel >= GameRules.MaxPowerLevel) return;
             PowerLevel++;
+            GameEvents.RaisePower(PowerLevel);
+        }
+
+        public void DemotePower()
+        {
+            if (PowerLevel <= 1) return;
+            PowerLevel--;
             GameEvents.RaisePower(PowerLevel);
         }
 
@@ -271,7 +282,8 @@ namespace ChickenStorm
             GameEvents.RaiseFood(FoodProgress);
         }
 
-        public SaveData Snapshot() => new SaveData(LevelIndex, Round, Score, Missiles, PowerLevel);
+        public SaveData Snapshot() =>
+            new SaveData(LevelIndex, Round, Score, Lives, Missiles, PowerLevel, FoodProgress);
 
         /// <summary>LevelScene calls this once the new scene is awake and ready.</summary>
         public int ConsumePendingRound()

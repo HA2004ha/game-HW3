@@ -12,6 +12,13 @@ namespace ChickenStorm
             velocity = vel;
         }
 
+        /// <summary>Pops the shell into specks and retires the egg.</summary>
+        public void Break()
+        {
+            BurstFx.Play("Shatter", transform.position);
+            Release();
+        }
+
         private void Update()
         {
             var gm = GameManager.Instance;

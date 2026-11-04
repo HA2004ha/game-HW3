@@ -40,6 +40,8 @@ namespace ChickenStorm.EditorTools
             Shockwave("ShockwaveFx");
             Burst("FeathersFx", speckMat, new Color(1f, 0.98f, 0.92f), 40, 0.5f, 2.2f, 1.1f);
             Burst("ExplosionFx", speckMat, new Color(1f, 0.6f, 0.2f), 60, 0.4f, 3.6f, 0.3f);
+            Burst("ShatterFx", speckMat, new Color(0.92f, 0.9f, 0.82f), 28, 0.35f, 2.8f, 1.6f);
+            ExhaustPrefab();
         }
 
         // ------------------------------------------------------------------ pieces
@@ -94,6 +96,17 @@ namespace ChickenStorm.EditorTools
 
             if (name == "Bullet")
             {
+                // A soft halo behind the core: the glow the lasers need cannot
+                // rely on Bloom, whose shader does not reach the player.
+                var halo = new GameObject("Glow");
+                halo.transform.SetParent(go.transform, false);
+                halo.transform.localPosition = new Vector3(0f, 0.25f, 0f);
+                halo.transform.localScale = new Vector3(1.7f, 2.2f, 1f);
+                var haloRenderer = halo.AddComponent<SpriteRenderer>();
+                haloRenderer.sprite = sprite;
+                haloRenderer.color = new Color(1f, 0.78f, 0.3f, 0.45f);
+                haloRenderer.sortingOrder = -1;
+
                 go.AddComponent<Bullet>();
                 SetTag(go, "Projectile");
             }
@@ -176,6 +189,57 @@ namespace ChickenStorm.EditorTools
             sr.sortingOrder = 20;
             go.AddComponent<Shockwave>();
             Save(go, name);
+        }
+
+        private static void ExhaustPrefab()
+        {
+            var go = New("EngineExhaustFx");
+            var ps = go.AddComponent<ParticleSystem>();
+
+            var main = ps.main;
+            main.playOnAwake = true;
+            main.loop = true;
+            main.simulationSpace = ParticleSystemSimulationSpace.World;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(0.12f, 0.26f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(1.4f, 2.6f);
+            main.startSize = new ParticleSystem.MinMaxCurve(0.1f, 0.22f);
+            main.startColor = new Color(1f, 0.6f, 0.2f, 0.9f);
+            main.maxParticles = 64;
+            main.gravityModifier = 0f;
+
+            var emission = ps.emission;
+            emission.rateOverTime = 46f;
+
+            var shape = ps.shape;
+            shape.shapeType = ParticleSystemShapeType.Cone;
+            shape.angle = 14f;
+            shape.radius = 0.06f;
+
+            // The ship noses up, so the plume has to leave pointing down.
+            go.transform.localRotation = Quaternion.Euler(180f, 0f, 0f);
+
+            var colorOverLifetime = ps.colorOverLifetime;
+            colorOverLifetime.enabled = true;
+            var fade = new Gradient();
+            fade.SetKeys(
+                new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(new Color(1f, 0.35f, 0.1f), 1f) },
+                new[] { new GradientAlphaKey(0.9f, 0f), new GradientAlphaKey(0f, 1f) });
+            colorOverLifetime.color = new ParticleSystem.MinMaxGradient(fade);
+
+            var renderer = go.GetComponent<ParticleSystemRenderer>();
+            renderer.material = SpeckMaterial();
+            renderer.sortingOrder = -2;
+
+            Save(go, "EngineExhaustFx");
+        }
+
+        /// <summary>Drops the looping exhaust flame under a freshly built ship.</summary>
+        public static void AttachExhaust(Transform ship)
+        {
+            var fx = (GameObject)PrefabUtility.InstantiatePrefab(Load("EngineExhaustFx"));
+            fx.name = "EngineExhaust";
+            fx.transform.SetParent(ship, false);
+            fx.transform.localPosition = new Vector3(0f, -0.52f, 0f);
         }
 
         private static void Burst(string name, Material mat, Color color, int maxParticles,

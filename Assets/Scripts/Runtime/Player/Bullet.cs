@@ -44,7 +44,7 @@ namespace ChickenStorm
                 var egg = other.GetComponentInParent<EggProjectile>();
                 if (egg != null)
                 {
-                    egg.Release();
+                    egg.Break();
                     GameManager.Instance?.AddScore(10);
                     GameEvents.RaiseSound("egg_pop");
                     Release();

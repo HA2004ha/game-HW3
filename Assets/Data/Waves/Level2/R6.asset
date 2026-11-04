@@ -18,9 +18,9 @@ MonoBehaviour:
   health: 3
   speed: 1.2
   entry: 1
-  fire: 0
+  fire: 2
   eggInterval: 2.8
-  diveChance: 0.04
+  diveChance: 0.06
   giftChance: 0.06
   foodChance: 0.28
   asteroidCount: 2

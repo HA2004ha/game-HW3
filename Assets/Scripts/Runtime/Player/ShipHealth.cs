@@ -39,7 +39,7 @@ namespace ChickenStorm
             if (other.CompareTag("EnemyShot"))
             {
                 var egg = other.GetComponentInParent<EggProjectile>();
-                if (egg != null) egg.Release();
+                if (egg != null) egg.Break();
                 TakeDamage();
             }
             else if (other.CompareTag("EnemyBody"))
@@ -64,10 +64,9 @@ namespace ChickenStorm
             if (gm == null || gm.Phase != GamePhase.Playing || Invincible) return;
 
             invincibleUntil = Time.time + GameRules.InvincibleSeconds;
-            gm.LoseLife();
 
-            // Damage drives the weapon up a step, per the spec.
-            gm.UpgradePower();
+            // LoseLife also steps the weapon down; see GameManager.
+            gm.LoseLife();
 
             GameEvents.RaiseSound("ship_hit");
             ScreenShake.Shake(0.35f, 0.3f);

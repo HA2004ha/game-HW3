@@ -124,25 +124,28 @@ namespace ChickenStorm.Tests
         }
 
         [UnityTest]
-        public IEnumerator Damage_Raises_Power_And_Loses_Lives()
+        public IEnumerator Damage_Lowers_Power_And_Loses_Lives()
         {
             yield return StartNewGame();
             var gm = GameManager.Instance;
             var health = Object.FindObjectOfType<ShipHealth>();
 
-            Assert.AreEqual(1, gm.PowerLevel);
+            gm.UpgradePower();
+            gm.UpgradePower();
+            Assert.AreEqual(3, gm.PowerLevel);
+
             health.TakeDamage();
-            Assert.AreEqual(2, gm.PowerLevel, "a hit must bump the power level");
+            Assert.AreEqual(2, gm.PowerLevel, "a hit costs one weapon step");
             Assert.AreEqual(2, gm.Lives);
 
             health.ResetState();
             health.TakeDamage();
-            Assert.AreEqual(3, gm.PowerLevel);
+            Assert.AreEqual(1, gm.PowerLevel);
             Assert.AreEqual(1, gm.Lives);
 
             health.ResetState();
             health.TakeDamage();
-            Assert.AreEqual(3, gm.PowerLevel, "power never rises past max");
+            Assert.AreEqual(1, gm.PowerLevel, "power never falls below the basic single shot");
         }
 
         [UnityTest]
@@ -206,6 +209,13 @@ namespace ChickenStorm.Tests
             gm.TogglePause();
             yield return null;
             Assert.IsNotEmpty(Object.FindObjectsOfType<PausePanel>(), "pause works more than once");
+
+            // The spec keeps restart and manual saving out of this menu.
+            var panel = Object.FindObjectOfType<PausePanel>();
+            Assert.IsNotNull(panel.transform.Find("Resume"), "resume button exists");
+            Assert.IsNotNull(panel.transform.Find("Menu"), "main menu button exists");
+            Assert.IsNull(panel.transform.Find("Restart"), "the pause menu must not offer a restart");
+
             gm.Resume();
             yield return null;
         }
@@ -269,7 +279,7 @@ namespace ChickenStorm.Tests
             yield return LoadScene("MainMenu");
             var gm = GameManager.Instance;
 
-            SaveSystem.Write(new SaveData(1, 5, 5000, 3, 2));
+            SaveSystem.Write(new SaveData(1, 5, 5000, 2, 3, 2, 0.34f));
             gm.ContinueGame();
 
             var until = Time.realtimeSinceStartup + Timeout;
@@ -281,8 +291,10 @@ namespace ChickenStorm.Tests
             Assert.AreEqual("Level2", SceneManager.GetActiveScene().name);
             Assert.AreEqual(5000, gm.Score);
             Assert.AreEqual(5, gm.Round);
+            Assert.AreEqual(2, gm.Lives, "saved lives must come back");
             Assert.AreEqual(3, gm.Missiles);
             Assert.AreEqual(2, gm.PowerLevel);
+            Assert.AreEqual(0.34f, gm.FoodProgress, 0.001f, "saved food meter must come back");
         }
 
         [UnityTest]
@@ -291,7 +303,7 @@ namespace ChickenStorm.Tests
             yield return LoadScene("MainMenu");
             var gm = GameManager.Instance;
 
-            SaveSystem.Write(new SaveData(0, 5, 1000, 2, 1));
+            SaveSystem.Write(new SaveData(0, 5, 1000, 3, 2, 1, 0f));
             gm.ContinueGame();
 
             var until = Time.realtimeSinceStartup + Timeout;

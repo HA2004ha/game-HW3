@@ -9,18 +9,23 @@ namespace ChickenStorm
         public int levelIndex;
         public int round;
         public int score;
+        public int lives;
         public int missiles;
         public int powerLevel;
+        public float food;
 
         public SaveData() { }
 
-        public SaveData(int levelIndex, int round, int score, int missiles, int powerLevel)
+        public SaveData(int levelIndex, int round, int score, int lives, int missiles,
+            int powerLevel, float food)
         {
             this.levelIndex = levelIndex;
             this.round = round;
             this.score = score;
+            this.lives = lives;
             this.missiles = missiles;
             this.powerLevel = powerLevel;
+            this.food = food;
         }
     }
 

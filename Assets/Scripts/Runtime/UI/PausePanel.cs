@@ -1,23 +1,20 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace ChickenStorm
 {
     /// <summary>
-    /// Esc overlay. Restart replays the stage from its saved round; leaving
-    /// to the menu writes the save first so Continue picks up exactly here.
+    /// Esc overlay. Only Resume and Main Menu: no restart and no manual save,
+    /// so a player cannot skip the price of a lost round from here.
     /// </summary>
     public sealed class PausePanel : MonoBehaviour
     {
         public Button resumeButton;
-        public Button restartButton;
         public Button menuButton;
 
         private void Start()
         {
             resumeButton.onClick.AddListener(() => GameManager.Instance?.Resume());
-            restartButton.onClick.AddListener(() => GameManager.Instance?.Retry());
             menuButton.onClick.AddListener(() => GameManager.Instance?.QuitToMenu());
             gameObject.SetActive(false);
         }

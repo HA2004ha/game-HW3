@@ -112,7 +112,8 @@ namespace ChickenStorm.EditorTools
                 Wave(folder, "R1", 1, ChickenKind.Layer, 12, 1, 1.0f, EntryPattern.GridDrop, 4.2f, 0.01f, 0),
                 Wave(folder, "R2", 2, ChickenKind.Layer, 15, 1, 1.1f, EntryPattern.Sweep, 4.0f, 0.02f, 1),
                 Wave(folder, "R3", 3, ChickenKind.Layer, 18, 1, 1.2f, EntryPattern.Zigzag, 3.6f, 0.03f, 1),
-                Wave(folder, "R4", 4, ChickenKind.Layer, 20, 2, 1.3f, EntryPattern.SideSlide, 3.2f, 0.04f, 2),
+                Wave(folder, "R4", 4, ChickenKind.Layer, 20, 2, 1.3f, EntryPattern.SideSlide, 3.2f, 0.05f, 2,
+                    fire: FirePattern.DiveBomb),
                 Wave(folder, "R5", 5, ChickenKind.Layer, 1, 1, 1f, EntryPattern.GridDrop, 2f, 0f, 0,
                     boss: true, bossHealth: 60)
             };
@@ -129,7 +130,8 @@ namespace ChickenStorm.EditorTools
                 Wave(folder, "R3", 3, ChickenKind.Jetpack, 18, 2, 1.5f, EntryPattern.Zigzag, 3.4f, 0.07f, 1),
                 Wave(folder, "R4", 4, ChickenKind.Gem, 16, 1, 1.3f, EntryPattern.SideSlide, 3.2f, 0.04f, 1),
                 Wave(folder, "R5", 5, ChickenKind.Gem, 20, 2, 1.4f, EntryPattern.GridDrop, 3.0f, 0.05f, 2),
-                Wave(folder, "R6", 6, ChickenKind.Mecha, 16, 3, 1.2f, EntryPattern.Sweep, 2.8f, 0.04f, 2),
+                Wave(folder, "R6", 6, ChickenKind.Mecha, 16, 3, 1.2f, EntryPattern.Sweep, 2.8f, 0.06f, 2,
+                    fire: FirePattern.DiveBomb),
                 Wave(folder, "R7", 7, ChickenKind.Mecha, 1, 1, 1f, EntryPattern.GridDrop, 2f, 0f, 0,
                     boss: true, bossHealth: 95)
             };
@@ -148,7 +150,8 @@ namespace ChickenStorm.EditorTools
                 Wave(folder, "R5", 5, ChickenKind.Mecha, 18, 3, 1.4f, EntryPattern.GridDrop, 2.6f, 0.05f, 2),
                 Wave(folder, "R6", 6, ChickenKind.Space, 22, 2, 1.7f, EntryPattern.Sweep, 2.5f, 0.07f, 2),
                 Wave(folder, "R7", 7, ChickenKind.Mecha, 20, 3, 1.5f, EntryPattern.Zigzag, 2.4f, 0.06f, 2),
-                Wave(folder, "R8", 8, ChickenKind.Space, 24, 3, 1.8f, EntryPattern.SideSlide, 2.3f, 0.08f, 2),
+                Wave(folder, "R8", 8, ChickenKind.Space, 24, 3, 1.8f, EntryPattern.SideSlide, 2.3f, 0.09f, 2,
+                    fire: FirePattern.DiveBomb),
                 Wave(folder, "R9", 9, ChickenKind.Tank, 14, 4, 1.2f, EntryPattern.GridDrop, 2.2f, 0.05f, 2),
                 Wave(folder, "R10", 10, ChickenKind.Space, 1, 1, 1f, EntryPattern.GridDrop, 2f, 0f, 0,
                     boss: true, bossHealth: 150)

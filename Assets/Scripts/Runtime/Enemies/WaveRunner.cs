@@ -23,6 +23,11 @@ namespace ChickenStorm
         public GameObject foodPrefab;
         public GameObject bossPrefab;
 
+        [Tooltip("Pooled particle bursts, looked up by the names BurstFx.Play uses.")]
+        public GameObject featherPrefab;
+        public GameObject explosionPrefab;
+        public GameObject shatterPrefab;
+
         private readonly List<EnemyChicken> alive = new List<EnemyChicken>();
         private readonly List<Asteroid> asteroids = new List<Asteroid>();
         private BossController boss;
@@ -46,6 +51,16 @@ namespace ChickenStorm
             if (giftPrefab != null) ObjectPool.For(giftPrefab).Warm(6);
             if (foodPrefab != null) ObjectPool.For(foodPrefab).Warm(12);
             if (bossPrefab != null) ObjectPool.For(bossPrefab).Warm(1);
+            if (featherPrefab != null) ObjectPool.For(featherPrefab).Warm(24);
+            if (explosionPrefab != null) ObjectPool.For(explosionPrefab).Warm(8);
+            if (shatterPrefab != null) ObjectPool.For(shatterPrefab).Warm(12);
+        }
+
+        private void Awake()
+        {
+            BurstFx.Register("Feathers", featherPrefab);
+            BurstFx.Register("Explosion", explosionPrefab);
+            BurstFx.Register("Shatter", shatterPrefab);
         }
 
         private void OnEnable()
