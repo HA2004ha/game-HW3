@@ -86,6 +86,21 @@ namespace ChickenStorm.Tests
                 Assert.GreaterOrEqual(diveRounds, 1, "stage " + i + " must field a dive-only round");
             }
         }
+
+        [Test]
+        public void Every_Weapon_Tier_Declares_Its_Projectile()
+        {
+            for (var i = 1; i <= 3; i++)
+            {
+                var weapon = UnityEditor.AssetDatabase.LoadAssetAtPath<WeaponDataSO>(
+                    "Assets/Data/Weapons/Weapon" + i + ".asset");
+                Assert.IsNotNull(weapon, "weapon " + i + " data asset must exist");
+                Assert.IsNotNull(weapon.projectilePrefab,
+                    "weapon " + i + " must carry its own bullet prefab");
+                Assert.IsNotNull(weapon.projectileSprite,
+                    "weapon " + i + " must carry the sprite its bullet draws");
+            }
+        }
     }
 
     public class ObjectPoolTests

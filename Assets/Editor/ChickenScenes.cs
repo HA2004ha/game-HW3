@@ -211,7 +211,6 @@ namespace ChickenStorm.EditorTools
             var weapons = ship.AddComponent<WeaponSystem>();
             Wire.On(weapons)
                 .Refs("weapons", ChickenData.Weapon(1), ChickenData.Weapon(2), ChickenData.Weapon(3))
-                .Set("bulletPrefab", ChickenPrefabs.Load("Bullet"))
                 .Apply();
 
             var launcher = ship.AddComponent<MissileLauncher>();

@@ -42,6 +42,24 @@ namespace ChickenStorm.EditorTools
             Burst("ExplosionFx", speckMat, new Color(1f, 0.6f, 0.2f), 60, 0.4f, 3.6f, 0.3f);
             Burst("ShatterFx", speckMat, new Color(0.92f, 0.9f, 0.82f), 28, 0.35f, 2.8f, 1.6f);
             ExhaustPrefab();
+            WireWeaponProjectiles();
+        }
+
+        /// <summary>
+        /// The bullet prefab and its art live in the weapon data, not in the
+        /// ship's scene wiring, so a new tier can ship its own projectile.
+        /// </summary>
+        private static void WireWeaponProjectiles()
+        {
+            var bullet = Load("Bullet");
+            var sprite = bullet.GetComponent<SpriteRenderer>().sprite;
+            for (var i = 1; i <= 3; i++)
+            {
+                var weapon = ChickenData.Weapon(i);
+                weapon.projectilePrefab = bullet;
+                weapon.projectileSprite = sprite;
+                EditorUtility.SetDirty(weapon);
+            }
         }
 
         // ------------------------------------------------------------------ pieces

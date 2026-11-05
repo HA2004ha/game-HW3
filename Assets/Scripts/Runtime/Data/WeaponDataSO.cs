@@ -16,6 +16,7 @@ namespace ChickenStorm
         public float fireInterval = 0.28f;
         public int damage = 1;
         public float projectileSpeed = 14f;
-        public Sprite muzzleSprite;
+        public Sprite projectileSprite;
+        public GameObject projectilePrefab;
     }
 }

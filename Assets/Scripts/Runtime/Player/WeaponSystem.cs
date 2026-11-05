@@ -10,7 +10,6 @@ namespace ChickenStorm
     public sealed class WeaponSystem : MonoBehaviour
     {
         public WeaponDataSO[] weapons = new WeaponDataSO[3];
-        public GameObject bulletPrefab;
         public float muzzleY = 0.9f;
 
         private ShipControls controls;
@@ -35,11 +34,11 @@ namespace ChickenStorm
         public void Fire(int powerLevel)
         {
             var weapon = CurrentWeapon(powerLevel);
-            if (weapon == null || bulletPrefab == null) return;
+            if (weapon == null || weapon.projectilePrefab == null) return;
 
             cooldownUntil = Time.time + weapon.fireInterval;
             var origin = (Vector2)transform.position + Vector2.up * muzzleY;
-            var pool = ObjectPool.For(bulletPrefab);
+            var pool = ObjectPool.For(weapon.projectilePrefab);
 
             switch (weapon.pattern)
             {
@@ -74,7 +73,9 @@ namespace ChickenStorm
         {
             var go = pool.Get(pos, Quaternion.identity);
             var bullet = go.GetComponent<Bullet>();
-            bullet.SourcePrefab = bulletPrefab;
+            bullet.SourcePrefab = weapon.projectilePrefab;
+            if (weapon.projectileSprite != null)
+                go.GetComponent<SpriteRenderer>().sprite = weapon.projectileSprite;
             bullet.Launch(dir.normalized * weapon.projectileSpeed, weapon.damage);
         }
     }
