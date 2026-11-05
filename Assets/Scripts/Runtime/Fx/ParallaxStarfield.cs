@@ -4,9 +4,9 @@ using UnityEngine;
 namespace ChickenStorm
 {
     /// <summary>
-    /// Three scrolling quad layers of generated star tiles. Speed and tint
-    /// come from the LevelDataSO so every stage reads as a different depth
-    /// of space.
+    /// Two scrolling quad layers of generated star tiles. The stage's speed
+    /// scale multiplies each layer, so every stage reads as a different
+    /// depth of space.
     /// </summary>
     public sealed class ParallaxStarfield : MonoBehaviour
     {
