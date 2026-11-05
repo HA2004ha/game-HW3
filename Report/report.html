@@ -67,7 +67,7 @@
 
 <div class="page">
 <h2>۱. خلاصهٔ کار</h2>
-<p>«طوفان مرغ‌ها» یک بازی تیراندازی دوبعدی از دید بالا است: سفینه در پایین صفحه می‌ایستد، بازیکن آن را با کلیدهای <span class="ltr">A</span> / <span class="ltr">D</span> (یا فلش‌ها) به چپ و راست می‌برد و با <span class="ltr">Space</span> شلیک می‌کند. مرغ‌ها از بالای صفحه وارد می‌شوند، در یک آرایش شبکه‌ای جای می‌گیرند، صفحه را به دو طرف جاروب می‌کنند، تخم می‌اندازند و گاهی شیرجه می‌زنند. بازی سه مرحله دارد - مزارع، کمربید سیارک‌ها و خلأ عمیق - با به‌ترتیب ۵، ۷ و ۱۰ راند، و آخر هر مرحله یک غول سه‌فاز ایستاده است.</p>
+<p>«طوفان مرغ‌ها» یک بازی تیراندازی دوبعدی از دید بالا است: سفینه در پایین صفحه می‌ایستد، بازیکن آن را با <span class="ltr">WASD</span> یا کلیدهای جهت‌نما در چهار جهت می‌برد (در نوار عمودی پایین صفحه، هرگز بیرون از کادر نمایش) و با <span class="ltr">Space</span> شلیک می‌کند؛ موشک پاک‌کننده هم با <span class="ltr">X</span> است. مرغ‌ها از بالای صفحه وارد می‌شوند، در یک آرایش شبکه‌ای جای می‌گیرند، صفحه را به دو طرف جاروب می‌کنند، تخم می‌اندازند و گاهی شیرجه می‌زنند. بازی سه مرحله دارد - مزارع، کمربید سیارک‌ها و خلأ عمیق - با به‌ترتیب ۵، ۷ و ۱۰ راند، و آخر هر مرحله یک غول سه‌فاز ایستاده است.</p>
 <p>تمام اعداد بازی در یک فایل دادهٔ <span class="ltr">ScriptableObject</span> زندگی می‌کنند: سه دارایی مرحله، بیست‌ودو دارایی موج و سه دارایی سلاح. هیچ مرغ، تخم، موشک یا افکتی حین بازی ساخته یا نابود نمی‌شود؛ همه چیز از استخر شیء بیرون می‌آید و فقط روشن/خاموش می‌شود. وضعیت بازی (مرحله، راند، امتیاز، جان‌های باقی‌مانده، موشک‌ها، سطح قدرت و مقدار نوار غذا) در پایان هر راند به‌صورت <span class="ltr">JSON</span> در پوشهٔ ذخیرهٔ کاربر نوشته می‌شود، بنابراین دکمهٔ <span class="ltr">CONTINUE</span> از همان‌جا که تمام شده ادامه می‌دهد.</p>
 <p>پروژه کاملاً خط‌تولیدی است: بیست‌ویک تکسچر پیکسلی، بیست‌ودو کلیپ صوتی، نوزده پریفب، بیست‌وهشت دارایی داده و چهار صحنه را اسکریپت‌های ویرایشگر می‌سازند. با یک فرمان <span class="ltr">ChickenStorm &gt; Setup Project</span> کل بازی از روی کد بازسازی می‌شود و با <span class="ltr">BuildFromBatch</span> خروجی لینوکس گرفته می‌شود.</p>
 
@@ -126,7 +126,7 @@
   <tr><td><span class="ltr">Assets/Tests</span></td><td>آزمون‌های <span class="ltr">EditMode</span> و <span class="ltr">PlayMode</span></td></tr>
   <tr><td><span class="ltr">Build/Linux</span></td><td>خروجی اجرایی لینوکس بازی</td></tr>
 </table>
-<p>حجم کد پروژه: ۳۵ اسکریپت زمان‌اجرا با ۲۸۶۱ خط، ۹ اسکریپت ویرایشگر با ۲۴۹۸ خط و ۲ فایل آزمون با ۵۴۴ خط.</p>
+<p>حجم کد پروژه: ۳۵ اسکریپت زمان‌اجرا با ۲۸۶۳ خط، ۹ اسکریپت ویرایشگر با ۲۴۸۴ خط و ۲ فایل آزمون با ۵۵۹ خط.</p>
 
 <h2>۴. معماری: فازها و رویدادها</h2>
 <p>ستون مرکزی یک <span class="ltr">Singleton</span> به نام <span class="ltr">GameManager</span> است که روی یک <span class="ltr">GameObject</span> با <span class="ltr">DontDestroyOnLoad</span> می‌نشیند و پنج فاز را می‌گرداند: منو، در حال بازی، متوقف، پایان و پیروزی. هر تغییر فاز یک رویداد است، نه یک فراخوانی مستقیم.</p>
@@ -184,7 +184,7 @@
   <tr><th style="width:20%">دارایی</th><th style="width:40%">فیلدها</th><th>تعداد</th></tr>
   <tr><td><span class="ltr">LevelDataSO</span></td><td>شماره، عنوان، نام صحنه، نام محیط، تعداد راند، ضریب سرعت، موسیقی، نقاط ورود و فهرست موج‌ها</td><td>۳</td></tr>
   <tr><td><span class="ltr">WaveDataSO</span></td><td>شمارهٔ راند، نژاد، تعداد، جان، سرعت، الگوی ورود، الگوی آتش، فاصلهٔ تخم‌گذاری، احتمال شیرجه، احتمال هدیه، احتمال غذا، تعداد و جان سیارک، پرچم غول و جان غول</td><td>۲۲</td></tr>
-  <tr><td><span class="ltr">WeaponDataSO</span></td><td>نام، الگو، تعداد گلوله، پراکندگی، فاصلهٔ شلیک، آسیب، سرعت گلوله و تکسچر دهانه</td><td>۳</td></tr>
+  <tr><td><span class="ltr">WeaponDataSO</span></td><td>نام، الگو، تعداد گلوله، پراکندگی، فاصلهٔ شلیک، آسیب، سرعت گلوله، اسپرایت گلوله و پریفاب گلوله</td><td>۳</td></tr>
 </table>
 <table>
   <tr><th style="width:16%">مرحله</th><th style="width:22%">عنوان</th><th style="width:12%">راند</th><th style="width:16%">ضریب سرعت</th><th>موج‌ها</th></tr>
@@ -195,12 +195,12 @@
 <p>هفت نژاد مرغ وجود دارد: <span class="ltr">Layer</span>، <span class="ltr">Jetpack</span>، <span class="ltr">Gem</span>، <span class="ltr">Mecha</span>، <span class="ltr">Space</span>، <span class="ltr">Tank</span> و <span class="ltr">Helper</span> که امتیازهای ۱۰۰ تا ۴۰۰ را به خودِ نژاد نسبت می‌دهند. رفتار همه یکی است - ورود، جای‌گیری، تخم، شیرجه - و نژاد فقط تکسچر، جان، سرعت و احتمال‌ها را عوض می‌کند؛ همین باعث می‌شود افزودن نژاد دهم یک کار داده‌ای باشد نه کدنویسی.</p>
 
 <h2>۷. سیستم ورودی</h2>
-<p>فایل <span class="ltr">Assets/Settings/ChickenInput.inputactions</span> دو نقشه دارد. نقشهٔ <span class="ltr">Ship</span> چهار اکشن: <span class="ltr">Move</span> (یک بردار از <span class="ltr">WASD</span> و کلیدهای جهت‌نما)، <span class="ltr">FirePrimary</span> (نگه‌داشتن <span class="ltr">Space</span> یا چپ‌کلیک)، <span class="ltr">FireSecondary</span> (فقط لبهٔ <span class="ltr">Left Shift</span> یا راست‌کلیک، تا یک بار نگه‌داشتن یک موشک خرج نکند) و <span class="ltr">Pause</span> (<span class="ltr">Esc</span> یا <span class="ltr">P</span>). نقشهٔ <span class="ltr">UI</span> با <span class="ltr">EventSystem</span> و <span class="ltr">InputSystemUIInputModule</span> به دکمه‌های منو وصل است، پس با جهت‌نما و <span class="ltr">Enter</span> هم می‌توان بازی را شروع کرد.</p>
+<p>فایل <span class="ltr">Assets/Settings/ChickenInput.inputactions</span> دو نقشه دارد. نقشهٔ <span class="ltr">Ship</span> چهار اکشن: <span class="ltr">Move</span> (یک بردار از <span class="ltr">WASD</span> و کلیدهای جهت‌نما)، <span class="ltr">FirePrimary</span> (نگه‌داشتن <span class="ltr">Space</span> یا چپ‌کلیک)، <span class="ltr">FireSecondary</span> (فقط لبهٔ <span class="ltr">X</span> یا راست‌کلیک، تا یک بار نگه‌داشتن یک موشک خرج نکند) و <span class="ltr">Pause</span> (<span class="ltr">Esc</span> یا <span class="ltr">P</span>). نقشهٔ <span class="ltr">UI</span> با <span class="ltr">EventSystem</span> و <span class="ltr">InputSystemUIInputModule</span> به دکمه‌های منو وصل است، پس با جهت‌نما و <span class="ltr">Enter</span> هم می‌توان بازی را شروع کرد.</p>
 <p><span class="ltr">ShipControls</span> تنها کلاسی است که اکشن‌ها را می‌خواند و بقیهٔ بازی فقط با <span class="ltr">ReadMove()</span>، <span class="ltr">FireHeld()</span> و <span class="ltr">SecondaryPressed()</span> کار دارند. همین کلاس سه عضو آزمایشی هم دارد (<span class="ltr">SimulatedMove</span>، <span class="ltr">SimulateFire</span>، <span class="ltr">SimulateSecondaryEdge</span>) که به آزمون‌ها و به رانندهٔ زنده اجازه می‌دهد بدون کیبورد واقعی ورودی بدهند؛ وقتی مقدار صفر باشند، همان ورودی واقعی خوانده می‌شود.</p>
 
 <h2>۸. بازیکن: جان، قدرت، سلاح و موشک</h2>
 <p><span class="ltr">ShipController</span> حرکت را می‌خواند، سرعت را روی موقعیت اعمال می‌کند و نتیجه را بین نیم‌عرض و نیم‌ارتفاع دید دوربین نگه می‌دارد؛ سفینه هرگز از لبه بیرون نمی‌رود. <span class="ltr">ShipHealth</span> با هر ضربه یک جان کم می‌کند و پنجرهٔ مصونیت ۱٫۶ ثانیه‌ای را روشن می‌کند؛ همان ضربه سطح قدرت را یکی پایین می‌آورد، اما هرگز زیر ۱ - یعنی شلیک تک همیشه می‌ماند و بازیکن بی‌سلاح نمی‌شود. جعبهٔ هدیه همان قدرت را یکی بالا می‌برد و سقفش ۳ است. در پنجرهٔ مصونیت بدنه چشمک می‌زند و ضربهٔ دوباره شمارش نمی‌شود.</p>
-<p>سلاح اصلی سه سطح دارد که از سه دارایی <span class="ltr">WeaponDataSO</span> خوانده می‌شود: <span class="ltr">Pea Blaster</span> با یک گلولهٔ عمودی، <span class="ltr">Twin Pea Blaster</span> با دو گلولهٔ موازی و <span class="ltr">Scatter Cluck</span> با سه گلوله در پنجهٔ ۲۲ درجه. فاصلهٔ شلیک (۰٫۳۰ تا ۰٫۲۲ ثانیه)، آسیب و سرعت گلوله (۱۳ تا ۱۵ واحد در ثانیه) هم از همان فایل می‌آید.</p>
+<p>سلاح اصلی سه سطح دارد که از سه دارایی <span class="ltr">WeaponDataSO</span> خوانده می‌شود: <span class="ltr">Pea Blaster</span> با یک گلولهٔ عمودی، <span class="ltr">Twin Pea Blaster</span> با دو گلولهٔ موازی و <span class="ltr">Scatter Cluck</span> با سه گلوله در پنجهٔ ۲۲ درجه. فاصلهٔ شلیک (۰٫۳۰ تا ۰٫۲۲ ثانیه)، آسیب، سرعت گلوله (۱۳ تا ۱۵ واحد در ثانیه)، خودِ پریفاب گلوله و اسپرایتش هم از همان فایل می‌آید؛ <span class="ltr">WeaponSystem</span> هیچ ارجاع صحنه‌ای به پریفاب تیر ندارد و استخر گلوله را از <span class="ltr">weapon.projectilePrefab</span> می‌سازد، پس افزودن سطح چهارم فقط ساختن یک دارایی است، نه دست‌زدن به کد یا به سیم‌کشی صحنه.</p>
 <p>سلاح دوم موشک پاک‌کنندهٔ صفحه است. <span class="ltr">MissileLauncher.Detonate</span> یک موج انفجار از مرکز سفینه می‌فرستد، یک موشک کم می‌کند و سپس: تمام تخم‌های در حال سقوط را برمی‌گرداند، مرغ‌های معمولی را یک‌جا می‌کشد (بدون امتیاز اضافه، همان «کشتن آنی» خواسته‌شده)، به هر سیارک ۱۵ آسیب می‌دهد و ۲۰٪ از جان غول را می‌گیرد. دو شمارندهٔ ایستا (<span class="ltr">ScreenBomb.EggsCleared</span> و <span class="ltr">ChickensCleared</span>) نگه داشته می‌شوند تا آزمون‌ها بتوانند تعدادِ پاک‌شده‌ها را دقیق اندازه بگیرند.</p>
 <p>خوراکی‌ها دو نوع‌اند: همبرگر و ران مرغ که هر کدام ۰٫۳۴ به نوار غذا اضافه می‌کنند. سه قطعه نوار را پر می‌کند و نوارِ پر دقیقاً یک موشک می‌دهد (سقف ۹). جعبهٔ هدیه هم با احتمال ۶٪ از مرغ‌ها می‌افتد - و نژاد <span class="ltr">Gem</span> همیشه آن را می‌اندازد - و سطح قدرت را بالا می‌برد.</p>
 
@@ -249,15 +249,15 @@
 <p>راه اول، اجرای فایل آماده: در لینوکس داخل <span class="ltr">Build/Linux</span> فایل <span class="ltr">ChickenStorm</span> را اجرا کن (اگر مجوز نداشت اول <span class="ltr">chmod +x ChickenStorm</span>). راه دوم از یونیتی: پوشهٔ <span class="ltr">game3</span> را با <span class="ltr">Unity 6000.6.3f1</span> باز کن، از منو <span class="ltr">ChickenStorm &gt; Setup Project</span> را بزن و صحنهٔ <span class="ltr">Assets/Scenes/MainMenu.unity</span> را پخش کن.</p>
 <table>
   <tr><th>کلید</th><th>کارکرد</th></tr>
-  <tr><td><span class="ltr">A</span> / <span class="ltr">D</span> یا فلش چپ و راست</td><td>حرکت سفینه (محدود به لبه‌های صفحه)</td></tr>
+  <tr><td><span class="ltr">WASD</span> یا کلیدهای جهت‌نما</td><td>حرکت سفینه در چهار جهت (محدود به کادر نمایش)</td></tr>
   <tr><td><span class="ltr">Space</span> یا کلیک چپ</td><td>شلیک اصلی؛ نگه‌داشتن ادامه می‌دهد</td></tr>
-  <tr><td><span class="ltr">Left Shift</span> یا کلیک راست</td><td>موشک پاک‌کنندهٔ صفحه (یک موشک خرج می‌کند)</td></tr>
+  <tr><td><span class="ltr">X</span> یا کلیک راست</td><td>موشک پاک‌کنندهٔ صفحه (یک موشک خرج می‌کند)</td></tr>
   <tr><td><span class="ltr">Esc</span> یا <span class="ltr">P</span></td><td>توقف و منوی توقف</td></tr>
   <tr><td>جهت‌نما + <span class="ltr">Enter</span></td><td>حرکت و انتخاب در دکمه‌های منوها</td></tr>
 </table>
 
 <h2>۱۵. نتایج و آزمون</h2>
-<p>اعداد این بخش از اجرای فایل آمادهٔ لینوکس ثبت شده‌اند، نه از روی حدس. یک اسکریپتِ راه‌انداز داخل بازی، مرحله‌به‌مرحله جلو می‌رود، بعد از هر کار ادعا می‌زند و نتیجه را در لاگ می‌نویسد؛ تصویر هم دقیقاً در فریمِ همان ادعا گرفته می‌شود. آزمون‌های خودِ پروژه ۸ مورد در حالت ویرایشگر و ۱۴ مورد در حالت بازی هستند و هر ۲۲ سبزند. اجرای زنده ۴۴ ادعا و ۱۷ تصویر داشت و هیچ ادعایی شکست نخورد.</p>
+<p>اعداد این بخش از اجرای فایل آمادهٔ لینوکس ثبت شده‌اند، نه از روی حدس. یک اسکریپتِ راه‌انداز داخل بازی، مرحله‌به‌مرحله جلو می‌رود، بعد از هر کار ادعا می‌زند و نتیجه را در لاگ می‌نویسد؛ تصویر هم دقیقاً در فریمِ همان ادعا گرفته می‌شود. آزمون‌های خودِ پروژه ۹ مورد در حالت ویرایشگر و ۱۴ مورد در حالت بازی هستند و هر ۲۳ سبزند. اجرای زنده ۴۴ ادعا و ۱۷ تصویر داشت و هیچ ادعایی شکست نخورد.</p>
 <table>
   <tr><th style="width:34%">کاری که انجام شد</th><th>چیزی که اجرا نشان داد</th></tr>
   <tr><td>ورود به مرحلهٔ ۱ با <span class="ltr">NEW GAME</span></td><td>فاز <span class="ltr">Playing</span>، آرایش اول ۱۲ مرغ، ذخیره روی <span class="ltr">levelIndex=0</span> و <span class="ltr">round=1</span></td></tr>
