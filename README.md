@@ -36,3 +36,7 @@ rebuilds the full content set from scratch.
 
 `Library`, `Temp`, `Logs`, `UserSettings` and `Build` are git-ignored;
 clone, open in the matching Unity version and it plays.
+
+## Repository
+
+<https://github.com/HA2004ha/game-HW3>
